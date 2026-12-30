@@ -336,8 +336,8 @@ input,select,textarea{accent-color:var(--org-accent)}
 
     // WebRTC calls use direct peer-to-peer media. Small group rooms use a mesh:
     // each participant maintains one peer connection to each other participant.
-    let callRuntime={audioProcessingEnabled:readCallPreference('voice_cleanup',true),shareScreenAudio:readCallPreference('share_screen_audio',false),cameraDeviceId:(()=>{try{return localStorage.getItem('organizer_call_camera_device')||''}catch(error){return ''}})(),cameraDevices:[],screenAudioMix:null,callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],remoteProfile:null,groupLocalOffers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},moderatedMuteIds:{},canModerate:false,moderatedMuted:false,watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:true,cameraStream:null,speakerAudioContext:null,speakerMeters:{},speakerStates:{},speakerMeterTimer:null,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
-    let callPollingTimer=null,callInboxBusy=false,callStatsTimer=null,callStatsBusyPeers=new Set(),callStatsSnapshots={},adaptiveCallBitrate=2500000;
+    let callRuntime={audioProcessingEnabled:readCallPreference('voice_cleanup',true),shareScreenAudio:readCallPreference('share_screen_audio',false),cameraDeviceId:(()=>{try{return localStorage.getItem('organizer_call_camera_device')||''}catch(error){return ''}})(),cameraDevices:[],screenAudioMix:null,callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],groupAvatarProfiles:{},remoteProfile:null,groupLocalOffers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},moderatedMuteIds:{},canModerate:false,moderatedMuted:false,watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:true,cameraStream:null,speakerAudioContext:null,speakerMeters:{},speakerStates:{},speakerMeterTimer:null,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
+    let callPollingTimer=null,callPollingIntervalMs=0,callInboxBusy=false,callStatsTimer=null,callStatsBusyPeers=new Set(),callStatsSnapshots={},adaptiveCallBitrate=2500000;
     const callAudioOutputs=new Map();
     function clearCallAudioOutputs(){
       callAudioOutputs.forEach((output,audio)=>{try{audio.pause();audio.srcObject=null;}catch(error){}try{output.source.disconnect();output.node.disconnect();}catch(error){}});
@@ -1124,7 +1124,7 @@ input,select,textarea{accent-color:var(--org-accent)}
       const iceConfig=await getOrganizerIceConfig();
       callRuntime.connectionInfo=iceConfig.turnConfigured?'Direct WebRTC with optional TURN fallback':'Direct peer-to-peer · STUN-assisted · no TURN relay configured';
       const connectionLine=document.getElementById('callConnectionLine');if(connectionLine)connectionLine.textContent=callRuntime.connectionInfo;
-      const pc=new RTCPeerConnection({iceServers:iceConfig.iceServers});
+      const pc=new RTCPeerConnection({iceServers:iceConfig.iceServers,iceCandidatePoolSize:2});
       callRuntime.peer=pc;callRuntime.remoteStream=new MediaStream();callRuntime.videoSender=null;adaptiveCallBitrate=2500000;
       if(callRuntime.isCaller){const channel=pc.createDataChannel('organizer-soundboard');callDataChannelMessage('one-to-one',channel);}
       pc.ondatachannel=event=>{if(event.channel?.label==='organizer-soundboard')callDataChannelMessage('one-to-one',event.channel);};
@@ -1136,7 +1136,7 @@ input,select,textarea{accent-color:var(--org-accent)}
       await configureOrganizerVideoSender(callRuntime.videoSender,adaptiveCallBitrate);
       pc.ontrack=event=>{(event.streams&&event.streams[0]?event.streams[0].getTracks():[event.track]).forEach(track=>{if(!callRuntime.remoteStream.getTracks().some(t=>t.id===track.id))callRuntime.remoteStream.addTrack(track);});bindCallMediaElements();};
       pc.onicecandidate=event=>{if(event.candidate&&callRuntime.callId){callApi('candidate',{callId:callRuntime.callId,generation:callRuntime.callGeneration||null,candidate:event.candidate.toJSON()}).catch(error=>callSetStatus(error.message));}};
-      pc.onconnectionstatechange=()=>{if(!callRuntime.callId||callRuntime.peer!==pc)return;if(pc.connectionState==='connected'){if(callRuntime.recoveryTimer){clearTimeout(callRuntime.recoveryTimer);callRuntime.recoveryTimer=null;}callRuntime.recoveryAttempts=0;callSetStatus('Connected');updateCallConnectionPath(pc);startCallStats();}else if(pc.connectionState==='connecting')callSetStatus('Establishing WebRTC connection…');else if(pc.connectionState==='failed')restartOrganizerOneToOneConnection();else if(pc.connectionState==='disconnected'){callSetStatus('Connection interrupted · attempting recovery…');if(!callRuntime.recoveryTimer)callRuntime.recoveryTimer=setTimeout(()=>{callRuntime.recoveryTimer=null;if(callRuntime.peer===pc&&pc.connectionState==='disconnected')restartOrganizerOneToOneConnection();},8000);}};
+      pc.onconnectionstatechange=()=>{if(!callRuntime.callId||callRuntime.peer!==pc)return;updateCallPollingInterval();if(pc.connectionState==='connected'){if(callRuntime.recoveryTimer){clearTimeout(callRuntime.recoveryTimer);callRuntime.recoveryTimer=null;}callRuntime.recoveryAttempts=0;callSetStatus('Connected');updateCallConnectionPath(pc);startCallStats();}else if(pc.connectionState==='connecting')callSetStatus('Establishing WebRTC connection…');else if(pc.connectionState==='failed')restartOrganizerOneToOneConnection();else if(pc.connectionState==='disconnected'){callSetStatus('Connection interrupted · attempting recovery…');if(!callRuntime.recoveryTimer)callRuntime.recoveryTimer=setTimeout(()=>{callRuntime.recoveryTimer=null;if(callRuntime.peer===pc&&pc.connectionState==='disconnected')restartOrganizerOneToOneConnection();},8000);}};
       pc.oniceconnectionstatechange=()=>{if(pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed'){updateCallConnectionPath(pc);startCallStats();}};
       return pc;
     }
@@ -1173,7 +1173,7 @@ input,select,textarea{accent-color:var(--org-accent)}
     async function setupOrganizerGroupPeer(peerId){
       if(callRuntime.groupPeers[peerId])return callRuntime.groupPeers[peerId];
       const iceConfig=await getOrganizerIceConfig();
-      const pc=new RTCPeerConnection({iceServers:iceConfig.iceServers});
+      const pc=new RTCPeerConnection({iceServers:iceConfig.iceServers,iceCandidatePoolSize:2});
       callRuntime.groupPeers[peerId]=pc;callRuntime.groupRemoteStreams[peerId]=new MediaStream();callRuntime.groupRemoteAudioStreams[peerId]=new MediaStream();callRuntime.groupPendingCandidates[peerId]=callRuntime.groupPendingCandidates[peerId]||[];callRuntime.peerVideoRequests[peerId]=callRuntime.peerVideoRequests[peerId]!==false;
       if(String(S.id).localeCompare(String(peerId))<0){const channel=pc.createDataChannel('organizer-soundboard');callDataChannelMessage(peerId,channel);}
       pc.ondatachannel=event=>{if(event.channel?.label==='organizer-soundboard')callDataChannelMessage(peerId,event.channel);};
@@ -1185,15 +1185,17 @@ input,select,textarea{accent-color:var(--org-accent)}
       await preferOrganizerOpus(pc);await configureOrganizerVideoSender(callRuntime.groupVideoSenders[peerId],profile.bitrate,profile.frameRate);
       pc.ontrack=event=>{const track=event.track,stream=track.kind==='audio'?callRuntime.groupRemoteAudioStreams[peerId]:callRuntime.groupRemoteStreams[peerId];if(track&&!stream.getTracks().some(existing=>existing.id===track.id))stream.addTrack(track);bindCallMediaElements();};
       pc.onicecandidate=event=>{if(event.candidate&&callRuntime.roomId)callApi('groupCandidate',{roomId:callRuntime.roomId,peerId,generation:callRuntime.groupConnectionGenerations[peerId]||null,candidate:event.candidate.toJSON()}).catch(error=>callSetStatus(error.message));};
-      pc.onconnectionstatechange=()=>{if(!callRuntime.roomId||callRuntime.groupPeers[peerId]!==pc)return;const connected=Object.values(callRuntime.groupPeers).filter(peer=>peer.connectionState==='connected').length;const total=Object.keys(callRuntime.groupPeers).length;if(pc.connectionState==='connected'){clearGroupPeerRecovery(peerId);callRuntime.groupPeerRestartAttempts[peerId]=0;if(connected===total&&total)callSetStatus('Connected to everyone in the group.');}else if(pc.connectionState==='failed'){callSetStatus('A connection failed · trying to recover it…');scheduleOrganizerGroupPeerRecovery(peerId,true);}else if(pc.connectionState==='disconnected'){callSetStatus('A participant connection was interrupted · waiting briefly before recovery…');scheduleOrganizerGroupPeerRecovery(peerId,false);}else if(pc.connectionState==='connecting')callSetStatus(`Connecting to group · ${connected}/${total} peer connections ready`);};
+      pc.onconnectionstatechange=()=>{if(!callRuntime.roomId||callRuntime.groupPeers[peerId]!==pc)return;updateCallPollingInterval();const connected=Object.values(callRuntime.groupPeers).filter(peer=>peer.connectionState==='connected').length;const total=Object.keys(callRuntime.groupPeers).length;if(pc.connectionState==='connected'){clearGroupPeerRecovery(peerId);callRuntime.groupPeerRestartAttempts[peerId]=0;if(connected===total&&total)callSetStatus('Connected to everyone in the group.');}else if(pc.connectionState==='failed'){callSetStatus('A connection failed · trying to recover it…');scheduleOrganizerGroupPeerRecovery(peerId,true);}else if(pc.connectionState==='disconnected'){callSetStatus('A participant connection was interrupted · waiting briefly before recovery…');scheduleOrganizerGroupPeerRecovery(peerId,false);}else if(pc.connectionState==='connecting')callSetStatus(`Connecting to group · ${connected}/${total} peer connections ready`);};
       pc.oniceconnectionstatechange=()=>{if(pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed'){clearGroupPeerRecovery(peerId);updateCallConnectionPath(pc);startCallStats();}else if(pc.iceConnectionState==='failed')scheduleOrganizerGroupPeerRecovery(peerId,true);};
       return pc;
     }
     async function syncOrganizerGroupPeers(snapshot,permissionsChanged=false){
-      const joined=(snapshot.participants||[]).filter(person=>person.status==='joined'),remotes=joined.filter(person=>person.id!==S.id);
+      callRuntime.groupAvatarProfiles=callRuntime.groupAvatarProfiles||{};
+      const participants=(snapshot.participants||[]).map(person=>({...person,...(callRuntime.groupAvatarProfiles[person.id]||{})}));
+      const joined=participants.filter(person=>person.status==='joined'),remotes=joined.filter(person=>person.id!==S.id);
       const signature=(snapshot.participants||[]).map(person=>person.id+':'+person.status+':'+(person.moderatedMuted===true)+':'+(person.avatarData?person.avatarData.length:0)+':'+(person.avatarShape||'circle')).join('|');
       const oldSignature=(callRuntime.groupParticipants||[]).map(person=>person.id+':'+person.status+':'+(person.moderatedMuted===true)+':'+(person.avatarData?person.avatarData.length:0)+':'+(person.avatarShape||'circle')).join('|');
-      callRuntime.groupParticipants=snapshot.participants||[];callRuntime.groupSize=Math.max(2,joined.length||callRuntime.groupSize||2);callRuntime.targetName=`Group call · ${joined.length} joined`;
+      callRuntime.groupParticipants=participants;callRuntime.groupSize=Math.max(2,joined.length||callRuntime.groupSize||2);callRuntime.targetName=`Group call · ${joined.length} joined`;
       if(signature!==oldSignature||permissionsChanged)renderCallOverlay();
       callRuntime.groupAvatarLoads=callRuntime.groupAvatarLoads||{};
       for(const person of remotes){
@@ -1201,14 +1203,21 @@ input,select,textarea{accent-color:var(--org-accent)}
         callRuntime.groupAvatarLoads[person.id]='loading';
         callApi('groupAvatar',{roomId:callRuntime.roomId,participantId:person.id}).then(profile=>{
           const current=(callRuntime.groupParticipants||[]).find(item=>item.id===person.id);
-          if(current&&profile&&profile.avatarData){current.avatarData=callSafeAvatarData(profile.avatarData);current.avatarShape=profile.avatarShape==='square'?'square':'circle';current.name=profile.name||current.name;renderCallOverlay();}
+          if(profile&&profile.avatarData){
+            const cached={avatarData:callSafeAvatarData(profile.avatarData),avatarShape:profile.avatarShape==='square'?'square':'circle'};
+            callRuntime.groupAvatarProfiles=callRuntime.groupAvatarProfiles||{};callRuntime.groupAvatarProfiles[person.id]=cached;
+            if(current){Object.assign(current,cached);current.name=profile.name||current.name;renderCallOverlay();}
+          }
           callRuntime.groupAvatarLoads=callRuntime.groupAvatarLoads||{};callRuntime.groupAvatarLoads[person.id]='loaded';
         }).catch(error=>{callRuntime.groupAvatarLoads=callRuntime.groupAvatarLoads||{};callRuntime.groupAvatarLoads[person.id]='failed';console.warn('Could not load a participant profile picture.',error);});
       }
       const remoteIds=remotes.map(person=>person.id);
       Object.keys(callRuntime.groupPeers).forEach(peerId=>{if(!remoteIds.includes(peerId)){closeGroupPeerLocal(peerId);delete callRuntime.groupConnectionGenerations[peerId];delete callRuntime.groupPeerRestartAttempts[peerId];}});
       const connections=snapshot.connections||{};
-      for(const person of remotes){
+      // Fetch ICE settings once before setting up all participants concurrently.
+      // This avoids serial peer setup and duplicate first-load ICE-config requests.
+      if(remotes.length&&!callRuntime.iceConfig)await getOrganizerIceConfig();
+      await Promise.all(remotes.map(async person=>{
         const peerId=person.id,info=connections[peerId]||{generation:null,candidates:[],nextSeq:0};
         const knownGeneration=callRuntime.groupConnectionGenerations[peerId];
         let generationChanged=false;
@@ -1217,7 +1226,7 @@ input,select,textarea{accent-color:var(--org-accent)}
         const pc=await setupOrganizerGroupPeer(peerId);
         // The snapshot was filtered with the previous generation's cursor. Re-poll
         // from zero next cycle rather than advancing past the new generation's ICE candidates.
-        if(generationChanged){callRuntime.groupCandidateCursors[peerId]=0;continue;}
+        if(generationChanged){callRuntime.groupCandidateCursors[peerId]=0;return;}
         const isInitiator=String(S.id).localeCompare(String(peerId))<0;
         if(isInitiator&&!callRuntime.groupLocalOffers[peerId]&&!info.offer&&pc.signalingState==='stable'){
           const offer=await pc.createOffer();await pc.setLocalDescription(offer);
@@ -1240,7 +1249,7 @@ input,select,textarea{accent-color:var(--org-accent)}
           else callRuntime.groupPendingCandidates[peerId].push(item.candidate);
         }
         callRuntime.groupCandidateCursors[peerId]=Math.max(callRuntime.groupCandidateCursors[peerId]||0,Number(info.nextSeq)||0);
-      }
+      }));
       bindCallMediaElements();
       renderGroupCallDiagnostics();
       if(Object.keys(callRuntime.groupPeers||{}).length&&!callStatsTimer)startCallStats();
@@ -1278,7 +1287,7 @@ input,select,textarea{accent-color:var(--org-accent)}
         callRuntime.localStream=await requestOrganizerCallMedia(callRuntime.mode,2);
         const created=await callApi('groupCreate',{mode:callRuntime.mode});
         callRuntime.roomId=created.roomId;callRuntime.groupParticipants=created.participants||[];callRuntime.groupSize=Math.max(2,callRuntime.groupParticipants.length||1);callRuntime.soundboardCursor=Number(created.soundCursor)||0;
-        renderCallOverlay();callSetStatus('Your room is open. Other signed-in Organizer members can join at any time.');
+        renderCallOverlay();updateCallPollingInterval(true);callSetStatus('Your room is open. Other signed-in Organizer members can join at any time.');
         await pollOrganizerGroupRoom();
       }catch(error){const roomId=callRuntime.roomId;if(roomId)try{await callApi('groupLeave',{roomId})}catch(e){};await finishCallLocal();showMessage(organizerCallFailureMessage(error,callRuntime.mode)||'The group call could not be started.');}
     }
@@ -1302,7 +1311,7 @@ input,select,textarea{accent-color:var(--org-accent)}
         joinedRoom=true;callRuntime.groupParticipants=participants;callRuntime.groupSize=Math.max(2,participants.filter(person=>person.status==='joined').length);callRuntime.soundboardCursor=Number(joined.soundCursor)||0;
         callSetStatus('Room joined · allow microphone access in your browser to continue…');
         callRuntime.localStream=await requestOrganizerCallMedia(callRuntime.mode,callRuntime.groupSize);
-        renderCallOverlay();preloadCallSoundboardAssets();callSetStatus('Joined the open call · connecting participants…');
+        renderCallOverlay();preloadCallSoundboardAssets();updateCallPollingInterval(true);callSetStatus('Joined the open call · connecting participants…');
         await pollOrganizerGroupRoom();
       }catch(error){if(joinedRoom&&callRuntime.roomId)try{await callApi('groupLeave',{roomId:callRuntime.roomId})}catch(e){};await finishCallLocal();showMessage(organizerCallFailureMessage(error,callRuntime.mode)||'Could not join the open group call.');}
     }
@@ -1357,7 +1366,7 @@ input,select,textarea{accent-color:var(--org-accent)}
       if(callRuntime.peer){try{callRuntime.peer.ontrack=null;callRuntime.peer.onicecandidate=null;callRuntime.peer.close()}catch(e){}}
       Object.values(callRuntime.groupPeers||{}).forEach(pc=>{try{pc.ontrack=null;pc.onicecandidate=null;pc.close()}catch(e){}});
       if(callRuntime.localStream)callRuntime.localStream.getTracks().forEach(track=>track.stop());
-      callRuntime={audioProcessingEnabled:readCallPreference('voice_cleanup',true),shareScreenAudio:readCallPreference('share_screen_audio',false),cameraDeviceId:(()=>{try{return localStorage.getItem('organizer_call_camera_device')||''}catch(error){return ''}})(),cameraDevices:[],screenAudioMix:null,callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],remoteProfile:null,groupLocalOffers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},moderatedMuteIds:{},canModerate:false,moderatedMuted:false,watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:true,cameraStream:null,speakerAudioContext:null,speakerMeters:{},speakerStates:{},speakerMeterTimer:null,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
+      callRuntime={audioProcessingEnabled:readCallPreference('voice_cleanup',true),shareScreenAudio:readCallPreference('share_screen_audio',false),cameraDeviceId:(()=>{try{return localStorage.getItem('organizer_call_camera_device')||''}catch(error){return ''}})(),cameraDevices:[],screenAudioMix:null,callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],groupAvatarProfiles:{},remoteProfile:null,groupLocalOffers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},moderatedMuteIds:{},canModerate:false,moderatedMuted:false,watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:true,cameraStream:null,speakerAudioContext:null,speakerMeters:{},speakerStates:{},speakerMeterTimer:null,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
       renderCallOverlay();
       await bridgeCloseSession();
     }
@@ -1478,9 +1487,27 @@ input,select,textarea{accent-color:var(--org-accent)}
       }catch(error){callSetStatus(error.message||'Call connection error.');}finally{callRuntime.polling=false;}}
       if(!callRuntime.callId&&!callRuntime.roomId&&!callInboxBusy&&token){callInboxBusy=true;try{const data=await callApi('inbox');if(!callRuntime.callId&&!callRuntime.roomId){availableOpenGroupCalls=Array.isArray(data.openGroupCalls)?data.openGroupCalls:[];refreshOpenGroupCallsUI();if(data.calls&&data.calls.length){const newest=data.calls[0];if(!callRuntime.incoming||callRuntime.incoming.id!==newest.id){callRuntime.incoming=newest;renderCallOverlay();}}else if(data.groupCalls&&data.groupCalls.length&&!callRuntime.incomingGroup){const newest=data.groupCalls[0];callRuntime.incomingGroup=newest;renderCallOverlay();}}}catch(error){console.warn('Organizer call inbox could not refresh.',error);}finally{callInboxBusy=false;}}
     }
+    function desiredCallPollingInterval(){
+      if(callRuntime.roomId){
+        const peers=Object.values(callRuntime.groupPeers||{}).filter(Boolean);
+        if(!peers.length)return 1400;
+        return peers.every(pc=>pc.connectionState==='connected')?1800:900;
+      }
+      if(callRuntime.callId)return callRuntime.peer?.connectionState==='connected'?1800:900;
+      return 2200;
+    }
+    function updateCallPollingInterval(force=false){
+      if(!token)return;
+      const next=desiredCallPollingInterval();
+      if(callPollingTimer&&!force&&callPollingIntervalMs===next)return;
+      if(callPollingTimer)clearInterval(callPollingTimer);
+      callPollingIntervalMs=next;
+      callPollingTimer=setInterval(()=>{pollOrganizerCall();},next);
+    }
     function syncCallPolling(){
-      if(!token){if(callPollingTimer){clearInterval(callPollingTimer);callPollingTimer=null;}if(callRuntime.callId||callRuntime.roomId||callRuntime.incoming||callRuntime.incomingGroup)finishCallLocal();return;}
-      if(!callPollingTimer){pollOrganizerCall();callPollingTimer=setInterval(pollOrganizerCall,2200);}
+      if(!token){if(callPollingTimer){clearInterval(callPollingTimer);callPollingTimer=null;callPollingIntervalMs=0;}if(callRuntime.callId||callRuntime.roomId||callRuntime.incoming||callRuntime.incomingGroup)finishCallLocal();return;}
+      if(!callPollingTimer)pollOrganizerCall();
+      updateCallPollingInterval();
     }
 
 
