@@ -1372,12 +1372,73 @@ input,select,textarea{accent-color:var(--org-accent)}
     // A first explicit interaction unlocks remote audio on browsers that block
     // autoplay in a newly opened tab.
     document.addEventListener('click',()=>{document.querySelectorAll('audio').forEach(audio=>{if(audio.srcObject)audio.play().catch(()=>{});});if(callRuntime.speakerAudioContext?.state==='suspended')callRuntime.speakerAudioContext.resume().catch(()=>{});},{once:true,capture:true});
-    window.addEventListener('pagehide',()=>{
+    // A hidden tab is still an active call. In particular, do not send
+    // groupLeave/end from pagehide: some browsers emit lifecycle events while
+    // moving a page into the background, and that would disconnect everyone
+    // even though the participant is only switching tabs.
+    let callExitBeaconSent=false;
+    function sendCallExitBeacon(){
+      if(callExitBeaconSent)return;
+      callExitBeaconSent=true;
       try{
-        if(callRuntime.roomId||callRuntime.callId){const body=new URLSearchParams({callBridge:'rpc',accessToken:token,action:callRuntime.roomId?'groupLeave':'end',body:JSON.stringify(callRuntime.roomId?{roomId:callRuntime.roomId}:{callId:callRuntime.callId}),requestId:bridgeRandomId()});navigator.sendBeacon(BRIDGE_API_URL,body);}
-        else if(token){const body=new URLSearchParams({callBridge:'close',accessToken:token,requestId:bridgeRandomId()});navigator.sendBeacon(BRIDGE_API_URL,body);}
+        if(callRuntime.roomId||callRuntime.callId){
+          const body=new URLSearchParams({callBridge:'rpc',accessToken:token,action:callRuntime.roomId?'groupLeave':'end',body:JSON.stringify(callRuntime.roomId?{roomId:callRuntime.roomId}:{callId:callRuntime.callId}),requestId:bridgeRandomId()});
+          navigator.sendBeacon(BRIDGE_API_URL,body);
+        }else if(token){
+          const body=new URLSearchParams({callBridge:'close',accessToken:token,requestId:bridgeRandomId()});
+          navigator.sendBeacon(BRIDGE_API_URL,body);
+        }
       }catch(error){}
+    }
+
+    // Keep the call media session intact while this page is in a background
+    // tab. When the user returns, restore the intended local mute state,
+    // resume the local activity meter if needed, and immediately catch up on
+    // signaling that may have been throttled while hidden.
+    async function restoreCallMicrophoneAfterTabReturn(){
+      if(!callRuntime.localStream||(!callRuntime.roomId&&!callRuntime.callId))return;
+      const originalStream=callRuntime.localStream;
+      let track=originalStream.getAudioTracks().find(item=>item.readyState==='live')||null;
+      if(track&&track.muted){
+        await new Promise(resolve=>setTimeout(resolve,700));
+        if(callRuntime.localStream!==originalStream)return;
+        track=originalStream.getAudioTracks().find(item=>item.readyState==='live'&&!item.muted)||null;
+      }
+      if(track){track.enabled=!callRuntime.muted;return;}
+      if(callRuntime.microphoneRecoveryBusy)return;
+      callRuntime.microphoneRecoveryBusy=true;
+      try{
+        const replacementStream=await requestOrganizerCallMedia(callRuntime.mode||'voice',callRuntime.groupSize||2);
+        const replacementTrack=replacementStream.getAudioTracks()[0];
+        if(!replacementTrack)throw new Error('The browser did not provide a replacement microphone track.');
+        if(callRuntime.localStream!==originalStream||(!callRuntime.roomId&&!callRuntime.callId)){
+          replacementStream.getTracks().forEach(item=>item.stop());
+          return;
+        }
+        replacementTrack.enabled=!callRuntime.muted;
+        const nextStream=new MediaStream([...originalStream.getVideoTracks().filter(item=>item.readyState==='live'),replacementTrack]);
+        callRuntime.localStream=nextStream;
+        try{await replaceOutgoingAudioTrack(replacementTrack);}
+        catch(error){callRuntime.localStream=originalStream;replacementStream.getTracks().forEach(item=>item.stop());throw error;}
+        originalStream.getAudioTracks().forEach(item=>item.stop());
+        startCallSpeakerMeter('local',nextStream);
+        callSetStatus('Microphone connection restored after returning to this tab.');
+      }catch(error){
+        console.warn('The microphone could not be restored after the tab became active.',error);
+        showMessage('Your microphone stopped while this tab was in the background. '+(error.message||'Check microphone permission, then rejoin the call.'));
+      }finally{callRuntime.microphoneRecoveryBusy=false;}
+    }
+    document.addEventListener('visibilitychange',()=>{
+      if(document.visibilityState!=='visible')return;
+      const tracks=callRuntime.localStream?.getAudioTracks?.()||[];
+      tracks.forEach(track=>{if(track.readyState==='live')track.enabled=!callRuntime.muted;});
+      if(callRuntime.speakerAudioContext?.state==='suspended')callRuntime.speakerAudioContext.resume().catch(()=>{});
+      restoreCallMicrophoneAfterTabReturn().catch(error=>console.warn('Microphone tab-return recovery failed.',error));
+      if(callRuntime.callId||callRuntime.roomId)pollOrganizerCall();
     });
+    // beforeunload is for leaving/navigating away from the page; unlike
+    // pagehide it is not used for an ordinary tab-visibility transition.
+    window.addEventListener('beforeunload',sendCallExitBeacon);
     bootStandaloneCall();
 
 </script>
