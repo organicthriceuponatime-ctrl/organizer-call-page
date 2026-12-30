@@ -581,6 +581,16 @@ input,select,textarea{accent-color:var(--org-accent)}
       const raw=atob(match[2]),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
       const url=URL.createObjectURL(new Blob([bytes],{type:result.mimeType||match[1]||'audio/mpeg'}));soundboardAudioCache.set(soundId,url);return url;
     }
+    // Warm the soundboard cache after joining. This must never block joining:
+    // a missing/oversized/unavailable sound effect should not disconnect a participant.
+    function preloadCallSoundboardAssets(){
+      const effects=Array.isArray(S.callSoundboard)?S.callSoundboard:[];
+      const ids=[...new Set(effects.map(effect=>String(effect&&effect.id||'').trim()).filter(Boolean))];
+      return Promise.all(ids.map(soundId=>loadCallSoundboardAudioUrl(soundId).catch(error=>{
+        console.warn('Could not preload soundboard effect:',soundId,error);
+        return null;
+      })));
+    }
     async function playSoundboardEventLocally(event){
       if(!event||!event.soundId||callRuntime.soundboardMuted)return;
       try{
@@ -1080,18 +1090,28 @@ input,select,textarea{accent-color:var(--org-accent)}
         await pollOrganizerGroupRoom();
       }catch(error){const roomId=callRuntime.roomId;if(roomId)try{await callApi('groupLeave',{roomId})}catch(e){};await finishCallLocal();showMessage(organizerCallFailureMessage(error,callRuntime.mode)||'The group call could not be started.');}
     }
+    function normalizeOpenCallRoomId(value){
+      const roomId=String(value||'').trim();
+      return /^[a-f0-9]{32}$/i.test(roomId)?roomId:'';
+    }
     async function joinOrganizerOpenGroupCall(roomInfo){
       if(callRuntime.callId||callRuntime.roomId)return;
-      if(!roomInfo||!roomInfo.id){showMessage('That open call is no longer available. Refresh the list and try again.');return;}
+      const roomId=normalizeOpenCallRoomId(roomInfo?.roomId||roomInfo?.id||roomInfo?.callRoomId||boot.roomId);
+      if(!roomId){showMessage('The room ID is missing or invalid. Return to Organizer, refresh Open group calls, and select Join call again.');return;}
       adaptiveCallBitrate=1400000;
+      let joinedRoom=false;
       try{
-        callRuntime.roomId=roomInfo.id;callRuntime.isGroup=true;callRuntime.groupSize=Math.max(2,Number(roomInfo.participantCount||1)+1);callRuntime.mode='video';callRuntime.targetName=(roomInfo.hostName||'Organizer member')+'’s open call';callRuntime.isCaller=false;callRuntime.status='Joining open group call…';renderCallOverlay();
-        const joined=await callApi('groupJoin',{roomId:callRuntime.roomId});
-        callRuntime.groupParticipants=joined.participants||[];callRuntime.groupSize=Math.max(2,callRuntime.groupParticipants.filter(person=>person.status==='joined').length);callRuntime.soundboardCursor=Number(joined.soundCursor)||0;
+        callRuntime.roomId=roomId;callRuntime.isGroup=true;callRuntime.groupSize=Math.max(2,Number(roomInfo?.participantCount||1)+1);callRuntime.mode='video';callRuntime.targetName=(roomInfo?.hostName||boot.hostName||'Organizer member')+'’s open call';callRuntime.isCaller=false;callRuntime.status='Joining open group call…';renderCallOverlay();
+        const joined=await callApi('groupJoin',{roomId});
+        if(joined?.roomId&&String(joined.roomId)!==roomId)throw new Error('Organizer returned a different call room. Refresh the open-call list and try again.');
+        const participants=Array.isArray(joined?.participants)?joined.participants:[];
+        const self=participants.find(person=>person.id===S?.id&&person.status==='joined');
+        if(joined?.joined!==true||!self)throw new Error('Organizer did not confirm that your account joined this room. Refresh Open group calls and try again.');
+        joinedRoom=true;callRuntime.groupParticipants=participants;callRuntime.groupSize=Math.max(2,participants.filter(person=>person.status==='joined').length);callRuntime.soundboardCursor=Number(joined.soundCursor)||0;
         callRuntime.localStream=await requestOrganizerCallMedia(callRuntime.mode,callRuntime.groupSize);
         renderCallOverlay();preloadCallSoundboardAssets();callSetStatus('Joined the open call.');
         await pollOrganizerGroupRoom();
-      }catch(error){const roomId=callRuntime.roomId;if(roomId)try{await callApi('groupLeave',{roomId})}catch(e){};await finishCallLocal();showMessage(organizerCallFailureMessage(error,callRuntime.mode)||'Could not join the open group call.');}
+      }catch(error){if(joinedRoom&&callRuntime.roomId)try{await callApi('groupLeave',{roomId:callRuntime.roomId})}catch(e){};await finishCallLocal();showMessage(organizerCallFailureMessage(error,callRuntime.mode)||'Could not join the open group call.');}
     }
     async function acceptOrganizerGroupCall(){
       const invite=callRuntime.incomingGroup;if(!invite||callRuntime.callId||callRuntime.roomId)return;
@@ -1273,7 +1293,7 @@ input,select,textarea{accent-color:var(--org-accent)}
 
     let S={id:'',name:'Organizer member',callSoundboard:[],groups:[]};
     async function copyOpenGroupInviteLink(){
-      if(!callRuntime.roomId||!boot.organizerUrl){showMessage('A shareable room link is not available yet. Update the main Organizer page, then open a new call.');return;}
+      if(!normalizeOpenCallRoomId(callRuntime.roomId)||!boot.organizerUrl){showMessage('The call room ID or Organizer return address is missing. End this call and start a new open call from Organizer.');return;}
       try{
         const invite=new URL(boot.organizerUrl);
         invite.hash='joinOpenCall='+encodeURIComponent(callRuntime.roomId);
