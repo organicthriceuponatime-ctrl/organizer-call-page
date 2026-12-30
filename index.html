@@ -22,7 +22,7 @@ body{overflow:hidden}button,input{font:inherit}button{transition:background .15s
 .call-window-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--org-surface-2);background:var(--org-surface);min-width:0}.call-window-head>div{min-width:0}.call-window-head strong{font-size:15px;font-weight:750;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.call-window-head small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.call-header-right{display:flex;align-items:center;gap:8px;flex:none}.pill{border:1px solid var(--org-line);border-radius:999px;padding:4px 9px;font-size:10px;color:var(--org-ink);background:var(--org-surface-2);white-space:nowrap}.pill.live{border-color:#286b48;background:#173a29;color:#62d795}
 .call-main-scroll{min-height:0;overflow:auto;padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px}.call-video-stage{height:min(58vh,570px);min-height:230px;background:var(--org-paper);position:relative;overflow:hidden;display:grid;place-items:center;border-radius:var(--org-radius);border:1px solid var(--org-line)}.call-group-stage{display:block;overflow:auto;padding:14px}.call-group-grid{width:100%;min-height:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;align-content:center}.call-group-tile{position:relative;min-height:125px;aspect-ratio:16/9;background:var(--org-surface-2);overflow:hidden;display:grid;place-items:center;border:1px solid var(--org-line);border-radius:var(--org-radius)}.call-group-tile.local{border-color:#5965e9}.call-group-video{width:100%;height:100%;object-fit:contain;background:var(--org-paper)}.call-group-tile>span{position:absolute;left:9px;bottom:8px;background:#111c;color:#fff;padding:5px 8px;font-size:11px;border-radius:4px}.call-group-tile audio,.call-group-audio-tile audio,.call-video-stage audio{display:none}.call-group-audio-grid{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;width:100%;height:100%;color:#fff}.call-group-audio-tile{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-width:110px}.call-group-audio-tile strong{font-size:12px}.call-remote-video{width:100%;height:100%;object-fit:contain;background:var(--org-paper)}.call-local-video{position:absolute;right:14px;bottom:14px;width:min(24%,190px);min-width:95px;aspect-ratio:4/3;object-fit:cover;background:var(--org-surface-2);border:2px solid #dfe2e8;border-radius:var(--org-radius)}.call-audio-avatar{color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}.call-audio-avatar .avatar{width:88px;height:88px;font-size:27px}
 .avatar{display:flex;width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;background:#586174;color:white;font-weight:750}.call-participant-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;justify-content:center}.call-participant-list span{background:var(--panel2);border:1px solid var(--line);padding:5px 8px;font-size:10px;color:var(--muted);border-radius:var(--org-radius)}
-.call-stream-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px}.call-stream-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--org-sidebar);border:1px solid var(--org-line);padding:10px 11px;font-size:11px;min-width:0;border-radius:var(--org-radius)}.call-stream-control strong{flex:1;min-width:75px;font-size:12px}.call-stream-control label{display:flex;align-items:center;gap:6px;color:var(--muted)}.call-stream-control input[type=range]{width:85px;accent-color:var(--accent)}.call-stream-note{display:block;font-size:10px;color:var(--muted);margin-top:-7px}.call-stream-hidden{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:var(--org-surface-2);color:#fff;width:100%;height:100%;min-height:110px}.call-stream-hidden[hidden]{display:none}
+.call-stream-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px}.call-stream-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--org-sidebar);border:1px solid var(--org-line);padding:10px 11px;font-size:11px;min-width:0;border-radius:var(--org-radius)}.call-stream-control strong{flex:1;min-width:75px;font-size:12px}.call-stream-control label{display:flex;align-items:center;gap:6px;color:var(--muted)}.call-stream-control input[type=range]{width:85px;accent-color:var(--accent)}.call-stream-note{display:block;font-size:10px;color:var(--muted);margin-top:-7px}.call-stream-hidden{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:var(--org-surface-2);color:#fff;width:100%;height:100%;min-height:110px}.call-stream-hidden{position:absolute;inset:0;z-index:3}.call-stream-hidden[hidden]{display:none}
 .call-control,.btn{border:1px solid var(--org-line);background:var(--org-surface-2);color:var(--org-ink);min-height:38px;padding:8px 13px;font-weight:650;cursor:pointer;border-radius:var(--org-radius);font-size:12px}.call-control:hover,.btn:hover{background:var(--org-line)}.call-control:active,.btn:active{transform:translateY(1px)}.call-control.end{background:var(--danger);border-color:var(--danger);color:white}.call-control.end:hover{background:#b92d32}.call-control:disabled{opacity:.4;cursor:not-allowed}.btn.small{min-height:30px;padding:5px 9px;font-size:10px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-hover)}
 .call-controls{display:flex;justify-content:center;align-items:center;gap:9px;padding:13px 16px;background:var(--org-surface-2);border-top:1px solid var(--org-line);flex-wrap:wrap}.call-controls .call-control{min-width:102px}.call-controls .call-control:first-child{background:var(--org-surface-2)}.call-status-line{text-align:center;color:var(--org-ink);font-size:12px;margin-top:2px}.call-connection-line,.call-quality-line{text-align:center;color:var(--org-muted);font-size:10px;margin-top:-10px}
 .call-diagnostics-panel{padding:13px;background:var(--org-surface-2);border:1px solid var(--org-line);font-size:11px;line-height:1.6;overflow-wrap:anywhere;border-radius:var(--org-radius)}.call-diagnostics-panel[hidden]{display:none}.call-diagnostics-panel strong{display:block;font-size:12px;margin-bottom:5px}.call-diagnostics-panel small{display:block;color:var(--muted);margin-top:5px}.call-diagnostics-peer{display:grid;grid-template-columns:minmax(90px,1fr) auto;gap:3px 10px;padding:8px 0;border-top:1px solid var(--line)}.call-diagnostics-peer:first-child{border-top:0}.call-diagnostics-peer strong{font-size:11px;margin:0}.call-diagnostics-peer small{grid-column:1/-1;margin:0;line-height:1.45}.call-diagnostics-state{color:var(--muted);font-size:10px;text-transform:capitalize}
@@ -84,10 +84,104 @@ html,body{background:var(--org-paper)!important;color:var(--org-ink)!important;f
 #callMessage{border:2px solid var(--org-line)!important;border-radius:var(--org-radius)!important;box-shadow:var(--org-shadow)}
 .call-stream-control input[type=range]{accent-color:var(--org-accent)!important}
 input,select,textarea{accent-color:var(--org-accent)}
+
+/* Call workspace: Discord-style near-black surfaces. The outer Organizer chrome keeps its theme. */
+.call-overlay{background:#080809!important;color:#f1f2f4!important}
+.call-window,.call-main,.call-main-scroll{background:#0b0b0c!important;color:#f1f2f4!important}
+.call-sidebar{background:#101012!important;border-right:1px solid #232327!important}
+.call-server-head{background:#0d0d0f!important;border-bottom:1px solid #232327!important;color:#f1f2f4!important}
+.call-sidebar-label,.call-member-copy small,.call-sidebar-bottom{color:#9b9ca3!important}
+.call-channel-row{background:#18181b!important;border:1px solid #292a2e!important;color:#f1f2f4!important}
+.call-member{color:#f1f2f4!important;border:1px solid transparent!important;background:transparent!important}
+.call-member:hover,.call-member.active{background:#19191d!important}
+.call-window-head{background:#101012!important;border-bottom:1px solid #25262a!important;color:#f1f2f4!important}
+.call-window-head small,.call-window-head .muted{color:#9b9ca3!important}
+.call-video-stage,.call-group-grid{background:#080809!important;border:1px solid #242428!important;border-radius:6px!important;box-shadow:none!important}
+.call-group-tile{background:#111113!important;border:1px solid #303136!important;border-radius:6px!important;color:#f1f2f4!important;transition:border-color .12s,box-shadow .12s}
+.call-group-video,.call-remote-video,.call-local-video{background:#050506!important}
+.call-video-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;background:#111113;color:#f1f2f4;z-index:2}
+.call-video-placeholder[hidden]{display:none}
+.call-video-placeholder .avatar{width:66px;height:66px;background:#292a30;border:1px solid #3b3c42;color:#fff}
+.call-video-placeholder small{font-size:10px;color:#9b9ca3}
+.call-group-tile>span{background:#080809d9;color:#f1f2f4;border:1px solid #2a2b30}
+.call-group-tile.is-speaking{border:2px solid #23a559!important;box-shadow:0 0 0 2px #23a55955!important}
+.call-member.is-speaking{border-color:#23a559!important;background:#11251a!important;box-shadow:inset 0 0 0 1px #23a55955}
+.call-member.is-speaking .avatar{box-shadow:0 0 0 2px #23a559}
+.call-group-audio-tile,.call-audio-avatar{color:#f1f2f4!important}
+.call-stream-control,.call-diagnostics-panel,.call-soundboard{background:#111113!important;border:1px solid #28292e!important;border-radius:6px!important;color:#f1f2f4!important;box-shadow:none!important}
+.call-stream-control label,.call-stream-note,.call-soundboard-note,.call-diagnostics-panel small,.call-diagnostics-state{color:#a0a1a8!important}
+.call-controls{background:#101012!important;border-top:1px solid #28292e!important}
+.call-control,.btn{background:#202125!important;border:1px solid #34353b!important;color:#f1f2f4!important;border-radius:6px!important;box-shadow:none!important}
+.call-control:hover,.btn:hover{background:#2b2c32!important;color:#fff!important}
+.call-control.end{background:#b9343a!important;border-color:#b9343a!important;color:#fff!important}
+.btn.primary,.call-control.primary{background:var(--org-accent)!important;border-color:var(--org-accent)!important;color:var(--org-accent-ink,#111)!important}
+.call-status-line{color:#e7e8eb!important}.call-connection-line,.call-quality-line{color:#96979f!important}
+.call-incoming-toast{background:#111113!important;color:#f1f2f4!important;border:1px solid #303136!important;box-shadow:0 12px 38px #000b!important}
+.call-stream-control input[type=range]{accent-color:var(--org-accent)!important}
+.call-one-to-one-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:540px){.call-one-to-one-grid{grid-template-columns:1fr}}
+
+
+/* Final call-only palette: deepest black surfaces; Organizer chrome outside the call remains themed. */
+.call-overlay,
+.call-window,
+.call-main,
+.call-main-scroll,
+.call-video-stage,
+.call-group-grid,
+.call-sidebar,
+.call-server-head,
+.call-window-head,
+.call-controls,
+.call-stream-control,
+.call-diagnostics-panel,
+.call-soundboard,
+.call-incoming-toast,
+.call-group-tile,
+.call-video-placeholder,
+.call-channel-row,
+.call-group-audio-tile,
+.call-audio-avatar,
+.call-stream-hidden {
+  background:#000!important;
+  color:#f5f5f6!important;
+  box-shadow:none!important;
+}
+.call-overlay { border-color:#111!important; }
+.call-sidebar,.call-server-head,.call-window-head,.call-controls,
+.call-video-stage,.call-group-grid,.call-group-tile,
+.call-stream-control,.call-diagnostics-panel,.call-soundboard,
+.call-channel-row,.call-incoming-toast {
+  border-color:#171719!important;
+}
+.call-member { background:#000!important; color:#f5f5f6!important; border-color:transparent!important; }
+.call-member:hover,.call-member.active { background:#0b0b0c!important; }
+.call-sidebar-label,.call-member-copy small,.call-sidebar-bottom,
+.call-window-head small,.call-window-head .muted,
+.call-stream-control label,.call-stream-note,.call-soundboard-note,
+.call-diagnostics-panel small,.call-diagnostics-state,
+.call-connection-line,.call-quality-line,.call-video-placeholder small {
+  color:#a0a0a5!important;
+}
+.call-group-video,.call-remote-video,.call-local-video { background:#000!important; }
+.call-video-placeholder { background:#000!important; }
+.call-video-placeholder .avatar { background:#101012!important; border-color:#242428!important; }
+.call-group-tile>span { background:#000e!important; color:#f5f5f6!important; border-color:#202024!important; }
+.call-stream-hidden { background:#000e!important; border-color:#202024!important; }
+.call-control,.btn { background:#080809!important; border-color:#202024!important; color:#f5f5f6!important; box-shadow:none!important; }
+.call-control:hover,.btn:hover { background:#151518!important; color:#fff!important; }
+.call-control.end { background:#b9343a!important; border-color:#b9343a!important; color:#fff!important; }
+.call-control.end:hover { background:#a32c32!important; }
+.call-control:disabled,.btn:disabled { background:#050505!important; color:#626269!important; border-color:#141416!important; opacity:.65; }
+.call-group-tile.is-speaking { border:2px solid #23a559!important; box-shadow:0 0 0 2px #23a55966!important; }
+.call-member.is-speaking { border:1px solid #23a559!important; background:#071009!important; box-shadow:inset 0 0 0 1px #23a55955!important; }
+.call-member.is-speaking .avatar { box-shadow:0 0 0 2px #23a559!important; }
+.call-control.primary,.btn.primary { background:var(--org-accent)!important; color:var(--org-accent-ink,#111)!important; }
+
 </style>
 </head>
 <body>
-<header id="topbar"><div><strong id="callPageTitle">Organizer Calls</strong><span>Voice and video workspace</span></div><span>Up to 10 participants</span></header>
+<header id="topbar"><div><strong id="callPageTitle">Organizer Calls</strong><span>Audio · optional camera · screen sharing</span></div><span>Up to 10 participants</span></header>
 <div id="callStartup" aria-live="polite">Opening your call…</div>
 <div id="organizerCallLayer"></div>
 <div id="callMessage" role="alert" hidden></div>
@@ -159,7 +253,7 @@ input,select,textarea{accent-color:var(--org-accent)}
 
     // WebRTC calls use direct peer-to-peer media. Small group rooms use a mesh:
     // each participant maintains one peer connection to each other participant.
-    let callRuntime={callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],groupLocalOffers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:false,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
+    let callRuntime={callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],groupLocalOffers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:true,cameraStream:null,speakerAudioContext:null,speakerMeters:{},speakerStates:{},speakerMeterTimer:null,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
     let callPollingTimer=null,callInboxBusy=false,callStatsTimer=null,callStatsBusyPeers=new Set(),callStatsSnapshots={},adaptiveCallBitrate=2500000;
     const soundboardAudioCache=new Map();
     let selectedGroupCallIds=new Set();
@@ -194,23 +288,21 @@ input,select,textarea{accent-color:var(--org-accent)}
     function renderCallOverlay(){
       const layer=document.getElementById('organizerCallLayer');if(!layer)return;
       if(callRuntime.callId||callRuntime.roomId){
-        const videoMode=callRuntime.mode==='video',groupMode=callRuntime.isGroup;
+        const videoMode=true,groupMode=callRuntime.isGroup;
         const joined=(callRuntime.groupParticipants||[]).filter(person=>person.status==='joined');
         const remotePeople=joined.filter(person=>person.id!==S.id);
         let stageMarkup='';
+        const makeParticipantTile=(person,isLocal=false)=>{
+          const personId=isLocal?'local':person.id,watching=isLocal||callRuntime.watchedStreams[person.id]!==false;
+          if(isLocal)return `<div class="call-group-tile local" data-call-speaker="local"><video id="callLocalVideo" class="call-group-video" autoplay muted playsinline hidden></video><div class="call-video-placeholder" id="callLocalVideoPlaceholder"><div class="avatar">${esc(initials(S.name||'You'))}</div><strong>You</strong><small>Camera off</small></div><span>You</span></div>`;
+          return `<div class="call-group-tile" data-call-speaker="${esc(personId)}"><video class="call-group-video" autoplay muted playsinline data-group-remote-video="${esc(personId)}" ${watching?'':'hidden'}></video><div class="call-video-placeholder" data-call-video-placeholder="${esc(personId)}" ${watching?'':'hidden'}><div class="avatar">${esc(initials(person.name))}</div><strong>${esc(person.name)}</strong><small>Camera off</small></div><div class="call-stream-hidden" data-call-stream-hidden="${esc(personId)}" ${watching?'hidden':''}><strong>${esc(person.name)}</strong><span>Stream hidden</span></div><audio autoplay data-group-remote-audio="${esc(personId)}"></audio><span>${esc(person.name)}</span></div>`;
+        };
         if(groupMode){
-          if(videoMode){
-            const tiles=remotePeople.map(person=>{const watching=callRuntime.watchedStreams[person.id]!==false;return `<div class="call-group-tile"><video class="call-group-video" autoplay muted playsinline data-group-remote-video="${esc(person.id)}" ${watching?'':'hidden'}></video><div class="call-stream-hidden" ${watching?'hidden':''}><strong>${esc(person.name)}</strong><span>Stream hidden</span></div><audio autoplay data-group-remote-audio="${esc(person.id)}"></audio><span>${esc(person.name)}</span></div>`;}).join('');
-            stageMarkup=`<div class="call-group-grid">${tiles}<div class="call-group-tile local"><video id="callLocalVideo" autoplay muted playsinline></video><span>You</span></div></div>`;
-          }else{
-            const tiles=remotePeople.map(person=>`<div class="call-group-audio-tile"><div class="avatar">${esc(initials(person.name))}</div><strong>${esc(person.name)}</strong><audio autoplay data-group-remote-audio="${esc(person.id)}"></audio></div>`).join('');
-            stageMarkup=`<div class="call-group-audio-grid">${tiles}<div class="call-group-audio-tile local"><div class="avatar">${esc(initials(S.name||'You'))}</div><strong>You</strong></div></div>`;
-          }
+          stageMarkup=`<div class="call-group-grid">${remotePeople.map(person=>makeParticipantTile(person)).join('')}${makeParticipantTile({id:'local',name:S.name||'You'},true)}</div>`;
         }else{
+          const person={id:'one-to-one',name:callRuntime.targetName||'Participant'};
           const watching=callRuntime.watchedStreams['one-to-one']!==false;
-          stageMarkup=videoMode
-            ? `<video id="callRemoteVideo" class="call-remote-video" autoplay muted playsinline ${watching?'':'hidden'}></video><div class="call-stream-hidden" id="callRemoteVideoHidden" ${watching?'hidden':''}><strong>${esc(callRuntime.targetName||'Participant')}</strong><span>Stream hidden</span></div><audio id="callRemoteAudio" autoplay></audio><video id="callLocalVideo" class="call-local-video" autoplay muted playsinline></video>`
-            : '<div class="call-audio-avatar"><div class="avatar">'+esc(initials(callRuntime.targetName||'O'))+'</div><strong>'+esc(callRuntime.targetName||'Connecting…')+'</strong></div><audio id="callRemoteAudio" autoplay></audio>';
+          stageMarkup=`<div class="call-group-grid call-one-to-one-grid"><div class="call-group-tile" data-call-speaker="one-to-one"><video id="callRemoteVideo" class="call-group-video" autoplay muted playsinline ${watching?'':'hidden'}></video><div class="call-video-placeholder" ${watching?'':'hidden'}><div class="avatar">${esc(initials(person.name))}</div><strong>${esc(person.name)}</strong><small>Camera off</small></div><div class="call-stream-hidden" id="callRemoteVideoHidden" ${watching?'hidden':''}><strong>${esc(person.name)}</strong><span>Stream hidden</span></div><audio id="callRemoteAudio" autoplay></audio><span>${esc(person.name)}</span></div>${makeParticipantTile({id:'local',name:S.name||'You'},true)}</div>`;
         }
         const participantLine=groupMode?`<div class="call-participant-list">${(callRuntime.groupParticipants||[]).map(person=>`<span>${esc(person.name)} · ${person.status==='joined'?'Connected':person.status==='invited'?'Invited':person.status==='declined'?'Declined':'Left'}</span>`).join('')}</div>`:'';
         const streamPeople=groupMode?remotePeople:[{id:'one-to-one',name:callRuntime.targetName||'Other participant'}];
@@ -218,38 +310,93 @@ input,select,textarea{accent-color:var(--org-accent)}
         const effects=Array.isArray(S.callSoundboard)?S.callSoundboard:[];
         const soundboardMarkup=`<div class="call-soundboard"><div class="call-soundboard-head"><strong>Call soundboard</strong><button class="btn small" type="button" data-call-soundboard-mute>${callRuntime.soundboardMuted?'Soundboard off for me':'Turn soundboard off for me'}</button></div><div class="call-soundboard-buttons">${effects.length?effects.map(effect=>`<button class="btn small" type="button" data-call-soundboard="${esc(effect.id)}">${esc(effect.name)}</button>`).join(''):'<span class="small-text muted">No sound effects have been added by an admin.</span>'}</div><p class="call-soundboard-note">Soundboard effects play locally for participants who have soundboard audio enabled. They are separate from microphone mute and individual participant volume controls.</p></div>`;
         const rosterPeople=groupMode?joined:[{id:'one-to-one',name:callRuntime.targetName||'Participant',status:'joined'}, {id:S.id||'local-self',name:S.name||'You',status:'joined',self:true}];
-        const rosterMarkup=rosterPeople.map(person=>{const isSelf=person.self||person.id===S.id;const detail=isSelf?(callRuntime.muted?'Your microphone is muted':'You'):(person.status==='joined'?'In call':person.status==='invited'?'Invited':'Not connected');return `<div class="call-member"><div class="avatar">${esc(initials(person.name))}</div><div class="call-member-copy"><strong>${esc(person.name)}${isSelf?' (you)':''}</strong><small>${esc(detail)}</small></div><span class="call-member-state">${person.status==='joined'?'●':''}</span></div>`;}).join('');
+        const rosterMarkup=rosterPeople.map(person=>{const isSelf=person.self||person.id===S.id;const detail=isSelf?(callRuntime.muted?'Your microphone is muted':'You'):(person.status==='joined'?'In call':person.status==='invited'?'Invited':'Not connected');return `<div class="call-member" data-call-speaker="${isSelf?'local':esc(groupMode?person.id:'one-to-one')}"><div class="avatar">${esc(initials(person.name))}</div><div class="call-member-copy"><strong>${esc(person.name)}${isSelf?' (you)':''}</strong><small>${esc(detail)}</small></div><span class="call-member-state">${person.status==='joined'?'●':''}</span></div>`;}).join('');
         layer.innerHTML=`<div class="call-overlay"><section class="call-window ${groupMode?'group-call-window':''}" role="dialog" aria-modal="true" aria-label="Organizer call">
           <aside class="call-sidebar"><div class="call-server-head"><div class="call-server-mark">O</div><div class="call-server-copy"><strong>Organizer</strong><small>Calling workspace</small></div></div><div class="call-sidebar-label">VOICE CHANNELS</div><div class="call-channel-row"><span class="call-channel-dot"></span><span>${groupMode?'Open group call':'Direct call'}</span><span class="pill live">LIVE</span></div><div class="call-sidebar-label">PEOPLE IN THIS CALL <span>${joined.length||rosterPeople.length}</span></div><div class="call-roster">${rosterMarkup}</div><div class="call-sidebar-bottom">Secure browser-to-browser connection<br>Up to 10 participants</div></aside>
-          <main class="call-main"><header class="call-window-head"><div><strong>${esc(callRuntime.targetName||'Organizer call')}</strong><small>${videoMode?'Video call':'Voice call'} · ${groupMode?'Group room · adaptive quality':'Direct peer-to-peer'}</small></div><div class="call-header-right"><span class="pill live">● ${groupMode?'GROUP CALL':'IN CALL'}</span></div></header>
+          <main class="call-main"><header class="call-window-head"><div><strong>${esc(callRuntime.targetName||'Organizer call')}</strong><small>Call · camera optional · ${groupMode?'Group room · adaptive quality':'Direct peer-to-peer'}</small></div><div class="call-header-right"><span class="pill live">● ${groupMode?'GROUP CALL':'IN CALL'}</span></div></header>
             <div class="call-main-scroll"><div class="call-video-stage ${groupMode?'call-group-stage':''}">${stageMarkup}</div>${participantLine}${streamControls}${soundboardMarkup}<div id="callStatusLine" class="call-status-line">${esc(callRuntime.status||'Connecting…')}</div><div id="callConnectionLine" class="call-connection-line">${esc(callRuntime.connectionInfo||'Checking connection path…')}</div><div id="callQualityLine" class="call-quality-line">${esc(callRuntime.qualityInfo||'Waiting for media statistics…')}</div><div id="callDiagnosticsPanel" class="call-diagnostics-panel" ${callRuntime.diagnosticsOpen?'':'hidden'}><strong>Live connection diagnostics</strong><div id="callDiagnosticsLine">Collecting browser WebRTC statistics…</div><small>Each participant link is measured separately. Actual frame rate and quality can differ by device and network.</small></div></div>
-            <footer class="call-controls"><button class="call-control" type="button" data-call-mic>${callRuntime.muted?'Unmute mic':'Mute mic'}</button><button class="call-control" type="button" data-call-camera ${videoMode?'':'disabled'}>${callRuntime.cameraOff?'Camera on':'Camera off'}</button><button class="call-control" type="button" data-call-screen ${videoMode?'':'disabled'}>${callRuntime.screenSharing?'Stop sharing':'Share screen'}</button><button class="call-control" type="button" data-call-diagnostics>${callRuntime.diagnosticsOpen?'Hide diagnostics':'Diagnostics'}</button><button class="call-control end" type="button" data-call-end>${groupMode?'Leave call':'End call'}</button></footer>
+            <footer class="call-controls"><button class="call-control" type="button" data-call-mic>${callRuntime.muted?'Unmute mic':'Mute mic'}</button><button class="call-control" type="button" data-call-camera>${callRuntime.cameraOff?'Turn camera on':'Turn camera off'}</button><button class="call-control" type="button" data-call-screen>${callRuntime.screenSharing?'Stop sharing':'Share screen'}</button><button class="call-control" type="button" data-call-diagnostics>${callRuntime.diagnosticsOpen?'Hide diagnostics':'Diagnostics'}</button><button class="call-control end" type="button" data-call-end>${groupMode?'Leave call':'End call'}</button></footer>
           </main></section></div>`;
         bindCallMediaElements();
         return;
       }
       if(callRuntime.incomingGroup){
         const incoming=callRuntime.incomingGroup;
-        layer.innerHTML=`<div class="call-incoming-toast" role="dialog" aria-label="Incoming group call"><div class="call-incoming-head"><div class="avatar">${esc(initials(incoming.hostName))}</div><div><strong>${esc(incoming.hostName)}</strong><small>Invited you to a ${incoming.mode==='video'?'video':'voice'} group call · group of ${incoming.participantCount} total</small></div></div><div class="call-incoming-actions"><button class="btn primary" type="button" data-call-group-accept>Join</button><button class="btn" type="button" data-call-group-decline>Decline</button></div></div>`;
+        layer.innerHTML=`<div class="call-incoming-toast" role="dialog" aria-label="Incoming group call"><div class="call-incoming-head"><div class="avatar">${esc(initials(incoming.hostName))}</div><div><strong>${esc(incoming.hostName)}</strong><small>Invited you to a group call · group of ${incoming.participantCount} total</small></div></div><div class="call-incoming-actions"><button class="btn primary" type="button" data-call-group-accept>Join</button><button class="btn" type="button" data-call-group-decline>Decline</button></div></div>`;
         return;
       }
       if(callRuntime.incoming){
         const incoming=callRuntime.incoming;
-        layer.innerHTML=`<div class="call-incoming-toast" role="dialog" aria-label="Incoming call"><div class="call-incoming-head"><div class="avatar">${esc(initials(incoming.callerName))}</div><div><strong>${esc(incoming.callerName)}</strong><small>Incoming ${incoming.mode==='video'?'video':'voice'} call</small></div></div><div class="call-incoming-actions"><button class="btn primary" type="button" data-call-accept>Accept</button><button class="btn" type="button" data-call-decline>Decline</button></div></div>`;
+        layer.innerHTML=`<div class="call-incoming-toast" role="dialog" aria-label="Incoming call"><div class="call-incoming-head"><div class="avatar">${esc(initials(incoming.callerName))}</div><div><strong>${esc(incoming.callerName)}</strong><small>Incoming call</small></div></div><div class="call-incoming-actions"><button class="btn primary" type="button" data-call-accept>Accept</button><button class="btn" type="button" data-call-decline>Decline</button></div></div>`;
         return;
       }
       layer.innerHTML='';
     }
+    function syncCallVideoPlaceholder(video){
+      if(!video)return;
+      const tile=video.closest('.call-group-tile');if(!tile)return;
+      const placeholder=tile.querySelector('.call-video-placeholder');if(!placeholder)return;
+      const tracks=video.srcObject?.getVideoTracks?.()||[];
+      const live=tracks.some(track=>track.readyState==='live'&&!track.muted)&&video.videoWidth>0&&video.readyState>=2&&!video.hidden;
+      placeholder.hidden=live;
+    }
+    function setCallSpeakerState(personId,speaking){
+      callRuntime.speakerStates=callRuntime.speakerStates||{};const next=!!speaking;
+      if(callRuntime.speakerStates[personId]===next)return;
+      callRuntime.speakerStates[personId]=next;
+      document.querySelectorAll('[data-call-speaker]').forEach(element=>{if(element.dataset.callSpeaker===String(personId))element.classList.toggle('is-speaking',next);});
+    }
+    function applyCallSpeakerStates(){
+      Object.entries(callRuntime.speakerStates||{}).forEach(([id,speaking])=>document.querySelectorAll('[data-call-speaker]').forEach(element=>{if(element.dataset.callSpeaker===id)element.classList.toggle('is-speaking',!!speaking);}));
+    }
+    function stopCallSpeakerMeter(personId){
+      const meter=callRuntime.speakerMeters?.[personId];if(!meter)return;
+      try{meter.source.disconnect();meter.analyser.disconnect();meter.silentGain.disconnect();}catch(error){}
+      delete callRuntime.speakerMeters[personId];setCallSpeakerState(personId,false);
+    }
+    function stopCallSpeakerMeters(){
+      if(callRuntime.speakerMeterTimer){clearInterval(callRuntime.speakerMeterTimer);callRuntime.speakerMeterTimer=null;}
+      Object.keys(callRuntime.speakerMeters||{}).forEach(stopCallSpeakerMeter);
+      const context=callRuntime.speakerAudioContext;callRuntime.speakerAudioContext=null;
+      if(context&&context.state!=='closed')context.close().catch(()=>{});
+    }
+    function startCallSpeakerMeter(personId,stream){
+      const tracks=(stream?.getAudioTracks?.()||[]).filter(track=>track.readyState==='live');if(!tracks.length)return;
+      const trackKey=tracks.map(track=>track.id).join('|'),existing=callRuntime.speakerMeters?.[personId];if(existing&&existing.trackKey===trackKey)return;
+      if(existing)stopCallSpeakerMeter(personId);
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return;
+      try{
+        if(!callRuntime.speakerAudioContext)callRuntime.speakerAudioContext=new AudioContextClass();
+        const context=callRuntime.speakerAudioContext;if(context.state==='suspended')context.resume().catch(()=>{});
+        const audioStream=new MediaStream(tracks),source=context.createMediaStreamSource(audioStream),analyser=context.createAnalyser(),silentGain=context.createGain();
+        analyser.fftSize=512;analyser.smoothingTimeConstant=.72;silentGain.gain.value=0;
+        source.connect(analyser);analyser.connect(silentGain);silentGain.connect(context.destination);
+        callRuntime.speakerMeters=callRuntime.speakerMeters||{};
+        callRuntime.speakerMeters[personId]={source,analyser,silentGain,buffer:new Uint8Array(analyser.fftSize),trackKey,lastSpeaking:false};
+        if(!callRuntime.speakerMeterTimer)callRuntime.speakerMeterTimer=setInterval(()=>{
+          Object.entries(callRuntime.speakerMeters||{}).forEach(([id,meter])=>{
+            try{
+              meter.analyser.getByteTimeDomainData(meter.buffer);let sum=0;
+              for(let i=0;i<meter.buffer.length;i++){const sample=(meter.buffer[i]-128)/128;sum+=sample*sample;}
+              const rms=Math.sqrt(sum/meter.buffer.length),threshold=meter.lastSpeaking?.025:.038,speaking=rms>threshold&&!((id==='local')&&callRuntime.muted);
+              if(speaking!==meter.lastSpeaking){meter.lastSpeaking=speaking;setCallSpeakerState(id,speaking);}
+            }catch(error){setCallSpeakerState(id,false);}
+          });
+        },90);
+      }catch(error){console.warn('Live microphone activity indicators are unavailable in this browser.',error);}
+    }
     function bindCallMediaElements(){
       const remoteVideo=document.getElementById('callRemoteVideo'),localVideo=document.getElementById('callLocalVideo'),remoteAudio=document.getElementById('callRemoteAudio');
-      if(remoteVideo&&callRuntime.remoteStream){remoteVideo.muted=true;remoteVideo.srcObject=callRuntime.remoteStream;remoteVideo.play().catch(()=>{});}
+      if(remoteVideo&&callRuntime.remoteStream){remoteVideo.muted=true;if(remoteVideo.srcObject!==callRuntime.remoteStream)remoteVideo.srcObject=callRuntime.remoteStream;remoteVideo.play().catch(()=>{});syncCallVideoPlaceholder(remoteVideo);remoteVideo.onloadedmetadata=()=>syncCallVideoPlaceholder(remoteVideo);remoteVideo.onplaying=()=>syncCallVideoPlaceholder(remoteVideo);remoteVideo.onresize=()=>syncCallVideoPlaceholder(remoteVideo);}
       const remoteSettings=callRuntime.peerAudioSettings['one-to-one']||{muted:false,volume:1};
-      if(remoteAudio&&callRuntime.remoteStream){remoteAudio.srcObject=callRuntime.remoteStream;remoteAudio.muted=!!remoteSettings.muted;remoteAudio.volume=Math.max(0,Math.min(1,Number(remoteSettings.volume??1)));remoteAudio.play().catch(()=>{});}
-      if(localVideo){const previewStream=callRuntime.screenSharing&&callRuntime.screenStream?callRuntime.screenStream:callRuntime.localStream;if(previewStream){localVideo.srcObject=previewStream;localVideo.play().catch(()=>{});}}
+      if(remoteAudio&&callRuntime.remoteStream){if(remoteAudio.srcObject!==callRuntime.remoteStream)remoteAudio.srcObject=callRuntime.remoteStream;remoteAudio.muted=!!remoteSettings.muted;remoteAudio.volume=Math.max(0,Math.min(1,Number(remoteSettings.volume??1)));remoteAudio.play().catch(()=>{});startCallSpeakerMeter('one-to-one',callRuntime.remoteStream);}
+      if(localVideo){const previewStream=callRuntime.screenSharing&&callRuntime.screenStream?callRuntime.screenStream:callRuntime.cameraStream;if(previewStream){localVideo.hidden=false;if(localVideo.srcObject!==previewStream)localVideo.srcObject=previewStream;localVideo.play().catch(()=>{});}else{localVideo.srcObject=null;localVideo.hidden=true;}syncCallVideoPlaceholder(localVideo);localVideo.onloadedmetadata=()=>syncCallVideoPlaceholder(localVideo);localVideo.onplaying=()=>syncCallVideoPlaceholder(localVideo);localVideo.onresize=()=>syncCallVideoPlaceholder(localVideo);} 
+      if(callRuntime.localStream)startCallSpeakerMeter('local',callRuntime.localStream);
       Object.entries(callRuntime.groupRemoteStreams||{}).forEach(([personId,stream])=>{
         const video=[...document.querySelectorAll('[data-group-remote-video]')].find(element=>element.dataset.groupRemoteVideo===personId),audio=[...document.querySelectorAll('[data-group-remote-audio]')].find(element=>element.dataset.groupRemoteAudio===personId),settings=callRuntime.peerAudioSettings[personId]||{muted:false,volume:1},audioStream=callRuntime.groupRemoteAudioStreams[personId];
-        if(video){video.srcObject=stream;video.play().catch(()=>{});}if(audio&&audioStream){audio.srcObject=audioStream;audio.muted=!!settings.muted;audio.volume=Math.max(0,Math.min(1,Number(settings.volume??1)));audio.play().catch(()=>{});}
+        if(video){if(video.srcObject!==stream)video.srcObject=stream;video.play().catch(()=>{});syncCallVideoPlaceholder(video);video.onloadedmetadata=()=>syncCallVideoPlaceholder(video);video.onplaying=()=>syncCallVideoPlaceholder(video);video.onresize=()=>syncCallVideoPlaceholder(video);}if(audio&&audioStream){if(audio.srcObject!==audioStream)audio.srcObject=audioStream;audio.muted=!!settings.muted;audio.volume=Math.max(0,Math.min(1,Number(settings.volume??1)));audio.play().catch(()=>{});startCallSpeakerMeter(personId,audioStream);}
       });
+      applyCallSpeakerStates();
     }
     function toggleGroupStreamWatch(personId){
       callRuntime.watchedStreams[personId]=callRuntime.watchedStreams[personId]===false;
@@ -277,11 +424,10 @@ input,select,textarea{accent-color:var(--org-accent)}
       if(button)button.textContent=callRuntime.soundboardMuted?'Soundboard off for me':'Turn soundboard off for me';
     }
     function currentOutgoingVideoTrack(){
-      if(callRuntime.mode!=='video')return null;
-      if(callRuntime.screenSharing&&callRuntime.screenStream){return callRuntime.screenStream.getVideoTracks()[0]||null;}
+      if(callRuntime.screenSharing&&callRuntime.screenStream)return callRuntime.screenStream.getVideoTracks()[0]||null;
       if(callRuntime.cameraOff)return null;
-      const track=callRuntime.localStream?.getVideoTracks?.()[0]||null;
-      return track&&track.enabled?track:null;
+      const track=callRuntime.cameraStream?.getVideoTracks?.()[0]||null;
+      return track&&track.readyState==='live'&&track.enabled?track:null;
     }
     function applyPeerVideoRequest(peerId,watching){
       const sender=callRuntime.isGroup?callRuntime.groupVideoSenders[peerId]:callRuntime.videoSender;
@@ -381,20 +527,31 @@ input,select,textarea{accent-color:var(--org-accent)}
       return message||'The call could not be started. Please try again.';
     }
     async function requestOrganizerCallMedia(mode,participantCount=2){
-      if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw new Error('Microphone and camera access is unavailable in this browser context. Open the deployed Organizer HTTPS page in a supported browser.');
+      if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw new Error('Microphone access is unavailable in this browser context. Open the deployed calling page over HTTPS.');
       if(!window.RTCPeerConnection)throw new Error('This browser does not support WebRTC calls.');
       const audio={echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1};
-      const largeGroup=mode==='video'&&Number(participantCount)>=6;
-      const video=mode==='video'?(largeGroup?{width:{ideal:640,max:640},height:{ideal:360,max:360},frameRate:{ideal:20,max:20},facingMode:'user'}:{width:{ideal:1280,max:1280},height:{ideal:720,max:720},frameRate:{ideal:60,max:60},facingMode:'user'}):false;
-      try{return await navigator.mediaDevices.getUserMedia({audio,video});}
+      try{return await navigator.mediaDevices.getUserMedia({audio,video:false});}
       catch(error){
-        // Retry without optional audio-processing preferences when a device rejects constraints.
         if(error&&['OverconstrainedError','ConstraintNotSatisfiedError'].includes(error.name)){
-          const fallbackVideo=mode==='video'?(largeGroup?{width:{ideal:640},height:{ideal:360},frameRate:{ideal:20}}:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60}}):false;
-          try{return await navigator.mediaDevices.getUserMedia({audio:true,video:fallbackVideo});}
-          catch(fallbackError){throw wrapOrganizerMediaError(fallbackError,mode);}
+          try{return await navigator.mediaDevices.getUserMedia({audio:true,video:false});}
+          catch(fallbackError){throw wrapOrganizerMediaError(fallbackError,'voice');}
         }
-        throw wrapOrganizerMediaError(error,mode);
+        throw wrapOrganizerMediaError(error,'voice');
+      }
+    }
+    async function requestOrganizerCameraStream(){
+      if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera access is unavailable in this browser.');
+      const largeGroup=callRuntime.isGroup&&Number(callRuntime.groupSize)>=6;
+      const video=largeGroup
+        ?{width:{ideal:640,max:640},height:{ideal:360,max:360},frameRate:{ideal:20,max:20},facingMode:'user'}
+        :{width:{ideal:1280,max:1280},height:{ideal:720,max:720},frameRate:{ideal:60,max:60},facingMode:'user'};
+      try{return await navigator.mediaDevices.getUserMedia({audio:false,video});}
+      catch(error){
+        if(error&&['OverconstrainedError','ConstraintNotSatisfiedError'].includes(error.name)){
+          try{return await navigator.mediaDevices.getUserMedia({audio:false,video:largeGroup?{width:{ideal:640},height:{ideal:360},frameRate:{ideal:20}}:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60}}});}
+          catch(fallbackError){throw wrapOrganizerMediaError(fallbackError,'video');}
+        }
+        throw wrapOrganizerMediaError(error,'video');
       }
     }
     async function selectedCallConnectionPath(pc){
@@ -427,7 +584,7 @@ input,select,textarea{accent-color:var(--org-accent)}
       }catch(error){console.warn('Organizer could not set an explicit Opus preference; browser codec negotiation will be used.',error);}
     }
     async function configureOrganizerVideoSender(sender,bitrate=adaptiveCallBitrate,maxFramerate=60){
-      if(!sender||!sender.track||sender.track.kind!=='video'||!sender.getParameters||!sender.setParameters)return;
+      if(!sender||!sender.getParameters||!sender.setParameters)return;
       try{
         const parameters=sender.getParameters();
         if(!parameters.encodings||!parameters.encodings.length)parameters.encodings=[{}];
@@ -464,7 +621,7 @@ input,select,textarea{accent-color:var(--org-accent)}
         const metric=callRuntime.groupQuality[peerId];
         const state=pc.connectionState||pc.iceConnectionState||'connecting';
         if(!metric)return `<div class="call-diagnostics-peer"><strong>${esc(person?.name||'Participant')}</strong><span class="call-diagnostics-state">${esc(state)}</span><small>Collecting separate connection statistics…</small></div>`;
-        const videoText=callRuntime.mode==='video'?`${metric.fps?metric.fps+' FPS':'FPS pending'} · ${metric.size} · ${Math.round(metric.sendBps/1000)} kbps sent / ${Math.round(metric.recvBps/1000)} kbps received`:'Voice';
+        const videoText=(callRuntime.cameraOff&&!callRuntime.screenSharing)?`Camera off · ${Math.round(metric.recvBps/1000)} kbps incoming video`:`${callRuntime.screenSharing?'Screen share':'Camera'} · ${metric.fps?metric.fps+' FPS':'FPS pending'} · ${metric.size} · ${Math.round(metric.sendBps/1000)} kbps sent / ${Math.round(metric.recvBps/1000)} kbps received`;
         const audioText=`Audio ${Math.round((metric.sendAudioBps||metric.recvAudioBps||0)/1000)} kbps${metric.jitterMs?' · '+metric.jitterMs+' ms jitter':''}`;
         const details=`${videoText} · ${audioText} · ${metric.codec} · ${metric.lossPct}% packet loss · ${metric.rtt?Math.round(metric.rtt*1000)+' ms RTT':'RTT pending'} · ${metric.path}`;
         return `<div class="call-diagnostics-peer"><strong>${esc(person?.name||'Participant')}</strong><span class="call-diagnostics-state">${esc(state)}</span><small>${esc(details)}</small></div>`;
@@ -521,7 +678,7 @@ input,select,textarea{accent-color:var(--org-accent)}
         const width=Number(outboundVideo?.frameWidth||inboundVideo?.frameWidth)||0,height=Number(outboundVideo?.frameHeight||inboundVideo?.frameHeight)||0;
         const rtt=Number(pair?.currentRoundTripTime)||0;
         const path=(local?.candidateType==='relay'||remote?.candidateType==='relay')?'Relayed':pair?'Direct':'Checking path';
-        const videoSettings=callRuntime.localStream?.getVideoTracks?.()[0]?.getSettings?.()||{};
+        const videoSettings=(callRuntime.screenStream?.getVideoTracks?.()[0]||callRuntime.cameraStream?.getVideoTracks?.()[0])?.getSettings?.()||{};
         const actualFps=fps||Math.round(Number(videoSettings.frameRate)||0);
         const size=width&&height?`${width}×${height}`:(videoSettings.width&&videoSettings.height?`${videoSettings.width}×${videoSettings.height}`:'—');
         const audioCodec=[outboundAudio,inboundAudio].map(report=>report&&stats.get(report.codecId)).find(codec=>codec&&codec.mimeType)?.mimeType||'Negotiated browser audio';
@@ -538,7 +695,8 @@ input,select,textarea{accent-color:var(--org-accent)}
           renderGroupCallDiagnostics();
         }else{
           const audioQuality=`Audio ${Math.round((sendAudioBps||recvAudioBps)/1000)} kbps${jitterMs?' · '+jitterMs+' ms jitter':''}`;
-          const quality=`${callRuntime.mode==='video'?`Video ${actualFps?actualFps+' FPS':'FPS pending'} · ${size} · ${Math.round((sendBps||recvBps)/1000)} kbps`:'Voice call'} · ${audioQuality} · ${codec} · ${lossPct}% packet loss · ${rtt?Math.round(rtt*1000)+' ms RTT':'RTT pending'}`;
+          const videoQuality=callRuntime.cameraOff&&!callRuntime.screenSharing?'Camera off':`${callRuntime.screenSharing?'Screen share':'Camera'} ${actualFps?actualFps+' FPS':'FPS pending'} · ${size} · ${Math.round((sendBps||recvBps)/1000)} kbps`;
+          const quality=`${videoQuality} · ${audioQuality} · ${codec} · ${lossPct}% packet loss · ${rtt?Math.round(rtt*1000)+' ms RTT':'RTT pending'}`;
           callRuntime.qualityInfo=quality;
           callRuntime.connectionInfo=`${path} · STUN-assisted · no media relay`;
           const qualityEl=document.getElementById('callQualityLine'),pathEl=document.getElementById('callConnectionLine'),detail=document.getElementById('callDiagnosticsLine');
@@ -552,13 +710,18 @@ input,select,textarea{accent-color:var(--org-accent)}
     async function applyOutgoingVideoSubscriptions(){
       const track=currentOutgoingVideoTrack();
       if(callRuntime.isGroup){
-        await Promise.all(Object.entries(callRuntime.groupVideoSenders||{}).map(([peerId,sender])=>sender.replaceTrack(callRuntime.peerVideoRequests[peerId]===false?null:track)));
+        const profile=groupCallVideoProfile();
+        await Promise.all(Object.entries(callRuntime.groupVideoSenders||{}).map(async([peerId,sender])=>{
+          await sender.replaceTrack(callRuntime.peerVideoRequests[peerId]===false?null:track);
+          if(track)await configureOrganizerVideoSender(sender,callRuntime.groupAdaptiveBitrates[peerId]||profile.bitrate,profile.frameRate);
+        }));
       }else if(callRuntime.videoSender){
         await callRuntime.videoSender.replaceTrack(callRuntime.peerVideoRequests['one-to-one']===false?null:track);
+        if(track)await configureOrganizerVideoSender(callRuntime.videoSender,adaptiveCallBitrate,60);
       }
     }
     async function toggleOrganizerScreenShare(){
-      if((!callRuntime.callId&&!callRuntime.roomId)||callRuntime.mode!=='video'||!activeCallVideoSenders().length)return;
+      if((!callRuntime.callId&&!callRuntime.roomId)||!activeCallVideoSenders().length)return;
       if(callRuntime.screenSharing){await stopOrganizerScreenShare();return;}
       if(!navigator.mediaDevices?.getDisplayMedia){showMessage('Screen sharing is not supported by this browser.');return;}
       try{
@@ -616,9 +779,11 @@ input,select,textarea{accent-color:var(--org-accent)}
       callRuntime.peer=pc;callRuntime.remoteStream=new MediaStream();callRuntime.videoSender=null;adaptiveCallBitrate=2500000;
       if(callRuntime.isCaller){const channel=pc.createDataChannel('organizer-soundboard');callDataChannelMessage('one-to-one',channel);}
       pc.ondatachannel=event=>{if(event.channel?.label==='organizer-soundboard')callDataChannelMessage('one-to-one',event.channel);};
-      (callRuntime.localStream?.getTracks()||[]).forEach(track=>{const sender=pc.addTrack(track,callRuntime.localStream);if(track.kind==='video')callRuntime.videoSender=sender;});
+      (callRuntime.localStream?.getAudioTracks()||[]).forEach(track=>pc.addTrack(track,callRuntime.localStream));
+      const videoTransceiver=pc.addTransceiver('video',{direction:'sendrecv'});
+      callRuntime.videoSender=videoTransceiver.sender;
       await preferOrganizerOpus(pc);
-      if(callRuntime.videoSender)await configureOrganizerVideoSender(callRuntime.videoSender,adaptiveCallBitrate);
+      await configureOrganizerVideoSender(callRuntime.videoSender,adaptiveCallBitrate);
       pc.ontrack=event=>{(event.streams&&event.streams[0]?event.streams[0].getTracks():[event.track]).forEach(track=>{if(!callRuntime.remoteStream.getTracks().some(t=>t.id===track.id))callRuntime.remoteStream.addTrack(track);});bindCallMediaElements();};
       pc.onicecandidate=event=>{if(event.candidate&&callRuntime.callId){callApi('candidate',{callId:callRuntime.callId,generation:callRuntime.callGeneration||null,candidate:event.candidate.toJSON()}).catch(error=>callSetStatus(error.message));}};
       pc.onconnectionstatechange=()=>{if(!callRuntime.callId||callRuntime.peer!==pc)return;if(pc.connectionState==='connected'){if(callRuntime.recoveryTimer){clearTimeout(callRuntime.recoveryTimer);callRuntime.recoveryTimer=null;}callRuntime.recoveryAttempts=0;callSetStatus('Connected');updateCallConnectionPath(pc);startCallStats();}else if(pc.connectionState==='connecting')callSetStatus('Establishing WebRTC connection…');else if(pc.connectionState==='failed')restartOrganizerOneToOneConnection();else if(pc.connectionState==='disconnected'){callSetStatus('Connection interrupted · attempting recovery…');if(!callRuntime.recoveryTimer)callRuntime.recoveryTimer=setTimeout(()=>{callRuntime.recoveryTimer=null;if(callRuntime.peer===pc&&pc.connectionState==='disconnected')restartOrganizerOneToOneConnection();},8000);}};
@@ -629,7 +794,7 @@ input,select,textarea{accent-color:var(--org-accent)}
       const timer=callRuntime.groupPeerRecoveryTimers[peerId];if(timer){clearTimeout(timer);delete callRuntime.groupPeerRecoveryTimers[peerId];}
     }
     function closeGroupPeerLocal(peerId){
-      clearGroupPeerRecovery(peerId);
+      clearGroupPeerRecovery(peerId);stopCallSpeakerMeter(peerId);
       const pc=callRuntime.groupPeers[peerId];if(pc){try{pc.ontrack=null;pc.onicecandidate=null;pc.onconnectionstatechange=null;pc.close()}catch(e){}}
       const channel=callRuntime.groupDataChannels[peerId];if(channel){try{channel.close()}catch(e){}}
       delete callRuntime.groupPeers[peerId];delete callRuntime.groupVideoSenders[peerId];delete callRuntime.groupRemoteStreams[peerId];delete callRuntime.groupRemoteAudioStreams[peerId];delete callRuntime.groupDataChannels[peerId];delete callRuntime.groupPendingCandidates[peerId];delete callRuntime.groupCandidateCursors[peerId];delete callRuntime.groupLocalOffers[peerId];delete callRuntime.groupQuality[peerId];delete callRuntime.groupAdaptiveBitrates[peerId];delete callStatsSnapshots[peerId];
@@ -663,8 +828,10 @@ input,select,textarea{accent-color:var(--org-accent)}
       if(String(S.id).localeCompare(String(peerId))<0){const channel=pc.createDataChannel('organizer-soundboard');callDataChannelMessage(peerId,channel);}
       pc.ondatachannel=event=>{if(event.channel?.label==='organizer-soundboard')callDataChannelMessage(peerId,event.channel);};
       const profile=groupCallVideoProfile();
-      (callRuntime.localStream?.getTracks()||[]).forEach(track=>{const sender=pc.addTrack(track,callRuntime.localStream);if(track.kind==='video'){callRuntime.groupVideoSenders[peerId]=sender;callRuntime.groupAdaptiveBitrates[peerId]=profile.bitrate;}});
-      await preferOrganizerOpus(pc);if(callRuntime.groupVideoSenders[peerId])await configureOrganizerVideoSender(callRuntime.groupVideoSenders[peerId],profile.bitrate,profile.frameRate);
+      (callRuntime.localStream?.getAudioTracks()||[]).forEach(track=>pc.addTrack(track,callRuntime.localStream));
+      const videoTransceiver=pc.addTransceiver('video',{direction:'sendrecv'});
+      callRuntime.groupVideoSenders[peerId]=videoTransceiver.sender;callRuntime.groupAdaptiveBitrates[peerId]=profile.bitrate;
+      await preferOrganizerOpus(pc);await configureOrganizerVideoSender(callRuntime.groupVideoSenders[peerId],profile.bitrate,profile.frameRate);
       pc.ontrack=event=>{const track=event.track,stream=track.kind==='audio'?callRuntime.groupRemoteAudioStreams[peerId]:callRuntime.groupRemoteStreams[peerId];if(track&&!stream.getTracks().some(existing=>existing.id===track.id))stream.addTrack(track);bindCallMediaElements();};
       pc.onicecandidate=event=>{if(event.candidate&&callRuntime.roomId)callApi('groupCandidate',{roomId:callRuntime.roomId,peerId,generation:callRuntime.groupConnectionGenerations[peerId]||null,candidate:event.candidate.toJSON()}).catch(error=>callSetStatus(error.message));};
       pc.onconnectionstatechange=()=>{if(!callRuntime.roomId||callRuntime.groupPeers[peerId]!==pc)return;const connected=Object.values(callRuntime.groupPeers).filter(peer=>peer.connectionState==='connected').length;const total=Object.keys(callRuntime.groupPeers).length;if(pc.connectionState==='connected'){clearGroupPeerRecovery(peerId);callRuntime.groupPeerRestartAttempts[peerId]=0;if(connected===total&&total)callSetStatus('Connected to everyone in the group.');}else if(pc.connectionState==='failed'){callSetStatus('A connection failed · trying to recover it…');scheduleOrganizerGroupPeerRecovery(peerId,true);}else if(pc.connectionState==='disconnected'){callSetStatus('A participant connection was interrupted · waiting briefly before recovery…');scheduleOrganizerGroupPeerRecovery(peerId,false);}else if(pc.connectionState==='connecting')callSetStatus(`Connecting to group · ${connected}/${total} peer connections ready`);};
@@ -730,7 +897,7 @@ input,select,textarea{accent-color:var(--org-accent)}
       if(callRuntime.callId||callRuntime.roomId)return;
       adaptiveCallBitrate=1400000;callRuntime.groupSize=2;
       try{
-        callRuntime.isGroup=true;callRuntime.mode=mode==='voice'?'voice':'video';callRuntime.isCaller=true;callRuntime.targetName='Starting open group call…';callRuntime.status='Requesting microphone and camera…';
+        callRuntime.isGroup=true;callRuntime.mode='video';callRuntime.isCaller=true;callRuntime.targetName='Starting open group call…';callRuntime.status='Requesting microphone…';
         callRuntime.localStream=await requestOrganizerCallMedia(callRuntime.mode,2);
         const created=await callApi('groupCreate',{mode:callRuntime.mode});
         callRuntime.roomId=created.roomId;callRuntime.groupParticipants=created.participants||[];callRuntime.groupSize=Math.max(2,callRuntime.groupParticipants.length||1);callRuntime.soundboardCursor=Number(created.soundCursor)||0;
@@ -743,7 +910,7 @@ input,select,textarea{accent-color:var(--org-accent)}
       if(!roomInfo||!roomInfo.id){showMessage('That open call is no longer available. Refresh the list and try again.');return;}
       adaptiveCallBitrate=1400000;
       try{
-        callRuntime.roomId=roomInfo.id;callRuntime.isGroup=true;callRuntime.groupSize=Math.max(2,Number(roomInfo.participantCount||1)+1);callRuntime.mode=roomInfo.mode==='voice'?'voice':'video';callRuntime.targetName=(roomInfo.hostName||'Organizer member')+'’s open call';callRuntime.isCaller=false;callRuntime.status='Joining open group call…';renderCallOverlay();
+        callRuntime.roomId=roomInfo.id;callRuntime.isGroup=true;callRuntime.groupSize=Math.max(2,Number(roomInfo.participantCount||1)+1);callRuntime.mode='video';callRuntime.targetName=(roomInfo.hostName||'Organizer member')+'’s open call';callRuntime.isCaller=false;callRuntime.status='Joining open group call…';renderCallOverlay();
         const joined=await callApi('groupJoin',{roomId:callRuntime.roomId});
         callRuntime.groupParticipants=joined.participants||[];callRuntime.groupSize=Math.max(2,callRuntime.groupParticipants.filter(person=>person.status==='joined').length);callRuntime.soundboardCursor=Number(joined.soundCursor)||0;
         callRuntime.localStream=await requestOrganizerCallMedia(callRuntime.mode,callRuntime.groupSize);
@@ -762,7 +929,7 @@ input,select,textarea{accent-color:var(--org-accent)}
       if(callRuntime.callId||callRuntime.roomId)return;
       const person={id:targetId,name:boot.targetName||'Organizer member'};
       try{
-        callRuntime.targetName=person.name;callRuntime.mode=mode==='voice'?'voice':'video';callRuntime.isCaller=true;callRuntime.status='Requesting microphone…';
+        callRuntime.targetName=person.name;callRuntime.mode='video';callRuntime.isCaller=true;callRuntime.status='Requesting microphone…';
         callRuntime.localStream=await requestOrganizerCallMedia(callRuntime.mode);
         const created=await callApi('create',{targetId,mode:callRuntime.mode});callRuntime.callId=created.callId;callRuntime.callGeneration=created.generation||null;callRuntime.targetName=created.targetName||person.name;
         renderCallOverlay();callSetStatus('Calling '+callRuntime.targetName+'…');
@@ -774,7 +941,7 @@ input,select,textarea{accent-color:var(--org-accent)}
     async function acceptOrganizerCall(){
       const incoming=callRuntime.incoming;if(!incoming||callRuntime.callId||callRuntime.roomId)return;
       try{
-        callRuntime.callId=incoming.id;callRuntime.mode=incoming.mode;callRuntime.targetName=incoming.callerName;callRuntime.isCaller=false;callRuntime.incoming=null;callRuntime.status='Requesting microphone and camera…';renderCallOverlay();
+        callRuntime.callId=incoming.id;callRuntime.mode='video';callRuntime.targetName=incoming.callerName;callRuntime.isCaller=false;callRuntime.incoming=null;callRuntime.status='Requesting microphone…';renderCallOverlay();
         callRuntime.localStream=await requestOrganizerCallMedia(callRuntime.mode);
         let initial=null;for(let attempt=0;attempt<16;attempt++){initial=await callApi('poll',{callId:callRuntime.callId,afterSeq:0});if(initial.offer)break;if(initial.status!=='ringing')throw new Error('This call is no longer available.');await new Promise(resolve=>setTimeout(resolve,650));}
         if(!initial||!initial.offer)throw new Error('The caller could not finish preparing the call. Please try again.');
@@ -788,9 +955,11 @@ input,select,textarea{accent-color:var(--org-accent)}
     }
     async function finishCallLocal(){
       stopCallStats();
+      stopCallSpeakerMeters();
       if(callRuntime.recoveryTimer){clearTimeout(callRuntime.recoveryTimer);callRuntime.recoveryTimer=null;}
       Object.values(callRuntime.groupPeerRecoveryTimers||{}).forEach(timer=>{try{clearTimeout(timer)}catch(e){}});
       if(callRuntime.screenStream)callRuntime.screenStream.getTracks().forEach(track=>track.stop());
+      if(callRuntime.cameraStream)callRuntime.cameraStream.getTracks().forEach(track=>track.stop());
       (callRuntime.soundboardAudioPlayers||[]).forEach(audio=>{try{audio.pause();audio.currentTime=0;}catch(e){}});
       soundboardAudioCache.forEach(url=>{try{URL.revokeObjectURL(url)}catch(e){}});soundboardAudioCache.clear();
       if(callRuntime.peerDataChannel){try{callRuntime.peerDataChannel.close()}catch(e){}}
@@ -798,14 +967,32 @@ input,select,textarea{accent-color:var(--org-accent)}
       if(callRuntime.peer){try{callRuntime.peer.ontrack=null;callRuntime.peer.onicecandidate=null;callRuntime.peer.close()}catch(e){}}
       Object.values(callRuntime.groupPeers||{}).forEach(pc=>{try{pc.ontrack=null;pc.onicecandidate=null;pc.close()}catch(e){}});
       if(callRuntime.localStream)callRuntime.localStream.getTracks().forEach(track=>track.stop());
-      callRuntime={callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],groupLocalOffers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:false,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
+      callRuntime={callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],groupLocalOffers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:true,cameraStream:null,speakerAudioContext:null,speakerMeters:{},speakerStates:{},speakerMeterTimer:null,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
       renderCallOverlay();
       await bridgeCloseSession();
     }
     async function endOrganizerCall(){const id=callRuntime.callId,roomId=callRuntime.roomId;if(id)try{await callApi('end',{callId:id})}catch(e){}else if(roomId)try{await callApi('groupLeave',{roomId})}catch(e){}await finishCallLocal();}
     async function declineOrganizerCall(){const incoming=callRuntime.incoming;if(incoming)try{await callApi('decline',{callId:incoming.id})}catch(e){};callRuntime.incoming=null;renderCallOverlay();}
-    function toggleCallMicrophone(){if(!callRuntime.localStream)return;callRuntime.muted=!callRuntime.muted;callRuntime.localStream.getAudioTracks().forEach(track=>track.enabled=!callRuntime.muted);const button=document.querySelector('[data-call-mic]');if(button)button.textContent=callRuntime.muted?'Unmute mic':'Mute mic';}
-    function toggleCallCamera(){if(!callRuntime.localStream||callRuntime.mode!=='video')return;callRuntime.cameraOff=!callRuntime.cameraOff;callRuntime.localStream.getVideoTracks().forEach(track=>track.enabled=!callRuntime.cameraOff);applyOutgoingVideoSubscriptions().catch(error=>console.warn('Camera state could not be synchronized to every peer.',error));const button=document.querySelector('[data-call-camera]');if(button)button.textContent=callRuntime.cameraOff?'Camera on':'Camera off';}
+    function toggleCallMicrophone(){if(!callRuntime.localStream)return;callRuntime.muted=!callRuntime.muted;callRuntime.localStream.getAudioTracks().forEach(track=>track.enabled=!callRuntime.muted);const button=document.querySelector('[data-call-mic]');if(button)button.textContent=callRuntime.muted?'Unmute mic':'Mute mic';if(callRuntime.muted)setCallSpeakerState('local',false);}
+    async function toggleCallCamera(){
+      if(!callRuntime.localStream)return;
+      if(callRuntime.cameraOff){
+        try{
+          const stream=await requestOrganizerCameraStream(),track=stream.getVideoTracks()[0];
+          if(!track)throw new Error('The browser did not provide a camera track.');
+          callRuntime.cameraStream=stream;callRuntime.cameraOff=false;
+          track.onended=()=>{if(callRuntime.cameraStream===stream){callRuntime.cameraOff=true;callRuntime.cameraStream=null;applyOutgoingVideoSubscriptions().catch(()=>{});bindCallMediaElements();updateCallCameraButton();}};
+          await applyOutgoingVideoSubscriptions();bindCallMediaElements();callSetStatus(callRuntime.screenSharing?'Screen sharing · camera ready':'Camera on');
+        }catch(error){showMessage(organizerCallFailureMessage(error,'video')||error.message||'Could not turn on the camera.');}
+      }else{
+        callRuntime.cameraOff=true;
+        if(callRuntime.cameraStream){callRuntime.cameraStream.getTracks().forEach(track=>track.stop());callRuntime.cameraStream=null;}
+        try{await applyOutgoingVideoSubscriptions();}catch(error){console.warn('Camera state could not be synchronized to every peer.',error);}
+        bindCallMediaElements();callSetStatus(callRuntime.screenSharing?'Screen sharing · camera off':'Camera off');
+      }
+      updateCallCameraButton();
+    }
+    function updateCallCameraButton(){const button=document.querySelector('[data-call-camera]');if(button)button.textContent=callRuntime.cameraOff?'Turn camera on':'Turn camera off';}
     function toggleCallDiagnostics(){callRuntime.diagnosticsOpen=!callRuntime.diagnosticsOpen;const panel=document.getElementById('callDiagnosticsPanel'),button=document.querySelector('[data-call-diagnostics]');if(panel)panel.hidden=!callRuntime.diagnosticsOpen;if(button)button.textContent=callRuntime.diagnosticsOpen?'Hide diagnostics':'Diagnostics';if(callRuntime.diagnosticsOpen)refreshAllCallStats();}
     async function closeOrganizerOneToOnePeer(){
       const pc=callRuntime.peer;if(pc){try{pc.ontrack=null;pc.onicecandidate=null;pc.onconnectionstatechange=null;pc.close()}catch(e){}}
@@ -911,7 +1098,7 @@ input,select,textarea{accent-color:var(--org-accent)}
     async function bootStandaloneCall(){
       try{
         const params=new URLSearchParams(location.hash.replace(/^#/,''));
-        boot={ticket:params.get('ticket')||'',api:params.get('api')||'',action:params.get('action')||'',mode:params.get('mode')||'voice',roomId:params.get('roomId')||'',targetId:params.get('targetId')||'',targetName:params.get('targetName')||'',callId:params.get('callId')||'',callerName:params.get('callerName')||'',hostName:params.get('hostName')||'',appearance:params.get('appearance')||''};
+        boot={ticket:params.get('ticket')||'',api:params.get('api')||'',action:params.get('action')||'',mode:params.get('mode')||'video',roomId:params.get('roomId')||'',targetId:params.get('targetId')||'',targetName:params.get('targetName')||'',callId:params.get('callId')||'',callerName:params.get('callerName')||'',hostName:params.get('hostName')||'',appearance:params.get('appearance')||''};
         applyOrganizerAppearance(boot.appearance);
         BRIDGE_API_URL=boot.api;
         history.replaceState(null,'',location.pathname+location.search);
@@ -920,7 +1107,7 @@ input,select,textarea{accent-color:var(--org-accent)}
         const session=await bridgeExchange(boot.ticket);
         if(!session.accessToken||!session.userId)throw new Error('Organizer could not verify this call session.');
         token=session.accessToken;S={id:session.userId,name:session.name||'Organizer member',callSoundboard:Array.isArray(session.callSoundboard)?session.callSoundboard:[],groups:[]};
-        document.getElementById('callPageTitle').textContent='Organizer · '+(boot.mode==='video'?'Video call':'Voice call');
+        document.getElementById('callPageTitle').textContent='Organizer · Call';
         if(boot.action==='createGroup')await startOrganizerGroupCall(boot.mode);
         else if(boot.action==='joinGroup')await joinOrganizerOpenGroupCall({id:boot.roomId,mode:boot.mode,hostName:boot.hostName||'Organizer member'});
         else if(boot.action==='oneToOneCreate'){
@@ -955,7 +1142,7 @@ input,select,textarea{accent-color:var(--org-accent)}
     });
     // A first explicit interaction unlocks remote audio on browsers that block
     // autoplay in a newly opened tab.
-    document.addEventListener('click',()=>{document.querySelectorAll('audio').forEach(audio=>{if(audio.srcObject)audio.play().catch(()=>{});});},{once:true,capture:true});
+    document.addEventListener('click',()=>{document.querySelectorAll('audio').forEach(audio=>{if(audio.srcObject)audio.play().catch(()=>{});});if(callRuntime.speakerAudioContext?.state==='suspended')callRuntime.speakerAudioContext.resume().catch(()=>{});},{once:true,capture:true});
     window.addEventListener('pagehide',()=>{
       try{
         if(callRuntime.roomId||callRuntime.callId){const body=new URLSearchParams({callBridge:'rpc',accessToken:token,action:callRuntime.roomId?'groupLeave':'end',body:JSON.stringify(callRuntime.roomId?{roomId:callRuntime.roomId}:{callId:callRuntime.callId}),requestId:bridgeRandomId()});navigator.sendBeacon(BRIDGE_API_URL,body);}
