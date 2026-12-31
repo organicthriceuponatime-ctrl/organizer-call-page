@@ -2702,9 +2702,16 @@ input[type=range]{accent-color:var(--call-accent)!important}
         const syncToken={};
         callRuntime.groupPeerSyncBusy[peerId]=syncToken;
         const taskIsCurrent=()=>callRuntime.roomId===roomIdAtStart&&callRuntime.groupPeerSyncBusy?.[peerId]===syncToken;
-        const info=connections[peerId]||{generation:null,candidates:[],nextSeq:0};
+        let info=connections[peerId]||{generation:null,candidates:[],nextSeq:0};
         const peerTask=(async()=>{
           if(!taskIsCurrent())return;
+          // Pair generation creation is now per-peer and parallel, rather than
+          // a serial loop inside the server's room-join lock.
+          if(!info.generation){
+            const initialized=await callApiWithRetry('groupRestart',{roomId:roomIdAtStart,peerId},2);
+            if(!taskIsCurrent())return;
+            info={...info,generation:initialized.generation||null};
+          }
           const knownGeneration=callRuntime.groupConnectionGenerations[peerId];
           let generationChanged=false;
           if(info.generation&&knownGeneration&&info.generation!==knownGeneration){closeGroupPeerLocal(peerId,true);callRuntime.groupConnectionGenerations[peerId]=info.generation;generationChanged=true;}
@@ -3469,6 +3476,11 @@ input[type=range]{accent-color:var(--call-accent)!important}
     });
     // beforeunload is for leaving/navigating away from the page; unlike
     // pagehide it is not used for an ordinary tab-visibility transition.
+    window.addEventListener('pagehide',event=>{
+      // Best-effort immediate cleanup. Presence expiry remains the reliable
+      // fallback when sendBeacon is blocked or the page is discarded abruptly.
+      if(!event.persisted)sendCallExitBeacon();
+    });
     window.addEventListener('beforeunload',sendCallExitBeacon);
     window.addEventListener('pageshow',()=>{
       if(document.visibilityState==='visible'&&(callRuntime.callId||callRuntime.roomId))requestCallScreenWakeLock().catch(error=>console.warn('Could not restore call screen wake lock.',error));
