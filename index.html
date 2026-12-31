@@ -220,6 +220,176 @@ input,select,textarea{accent-color:var(--org-accent)}
 .call-peer-menu .btn.danger-option{border-color:#67383b!important;color:#ffb9bd!important}
 .call-peer-options-trigger:focus-visible{opacity:1;pointer-events:auto;outline:2px solid var(--org-accent);outline-offset:2px}
 
+
+
+/* Organizer-inspired call workspace refresh. All feature handlers remain unchanged. */
+#topbar{
+  height:56px!important;padding:0 20px!important;background:var(--org-surface)!important;
+  color:var(--org-ink)!important;border-bottom:2px solid var(--org-line)!important;box-shadow:none!important;
+}
+#topbar strong{font-size:15px!important;font-weight:850!important;letter-spacing:.01em!important}
+#topbar span{font-size:11px!important;color:var(--org-muted)!important}
+#topbar>div:before{width:30px!important;height:30px!important;border:1px solid var(--org-line)!important;background:var(--org-accent)!important;color:var(--org-accent-ink)!important;border-radius:var(--org-radius)!important;box-shadow:2px 2px 0 rgba(0,0,0,.12)}
+.call-overlay{
+  inset:56px 0 0!important;padding:12px!important;background:var(--org-paper)!important;
+  align-items:stretch!important;justify-content:stretch!important;
+}
+.call-window{
+  width:100%!important;height:100%!important;max-width:1760px!important;margin:0 auto!important;
+  grid-template-columns:236px minmax(0,1fr)!important;background:var(--org-surface)!important;
+  color:var(--org-ink)!important;border:2px solid var(--org-line)!important;
+  border-radius:var(--org-radius)!important;box-shadow:var(--org-shadow)!important;overflow:hidden!important;
+}
+.call-sidebar{background:var(--org-sidebar)!important;border-right:2px solid var(--org-line)!important}
+.call-server-head{background:var(--org-accent-tint)!important;color:var(--org-ink)!important;border-bottom:2px solid var(--org-line)!important;padding:15px 14px!important}
+.call-server-mark{background:var(--org-accent)!important;color:var(--org-accent-ink)!important;border:1px solid var(--org-line)!important;border-radius:var(--org-radius)!important;box-shadow:3px 3px 0 rgba(0,0,0,.12)}
+.call-server-copy strong{font-weight:850!important;letter-spacing:.01em}
+.call-server-copy small{color:var(--org-muted)!important}
+.call-sidebar-label{margin:13px 10px 6px!important;padding:7px 9px!important;background:#141416!important;color:#fff!important;border-left:4px solid var(--org-accent)!important;font-size:9px!important;letter-spacing:.1em!important;font-weight:850!important}
+.call-channel-row{margin:0 10px!important;padding:10px!important;background:var(--org-accent-soft)!important;color:var(--org-ink)!important;border:1px solid var(--org-line)!important;border-radius:var(--org-radius)!important;font-weight:750!important}
+.call-member{background:transparent!important;border:1px solid transparent!important;border-radius:var(--org-radius)!important;color:var(--org-ink)!important}
+.call-member-copy strong{color:var(--org-ink)!important}
+.call-member-copy small{color:var(--org-muted)!important}
+.call-member:hover,.call-member.active{background:var(--org-accent-soft)!important;border-color:var(--org-accent-border)!important}
+.call-member-copy strong{font-weight:750!important}
+.call-member-copy small,.call-member-state,.call-sidebar-bottom{color:var(--org-muted)!important}
+.call-main,.call-main-scroll{background:var(--org-paper)!important;color:var(--org-ink)!important}
+.call-window-head{
+  min-height:62px!important;padding:0 18px!important;background:#141416!important;color:#fff!important;
+  border-bottom:3px solid var(--org-accent)!important;
+}
+.call-window-head strong{font-size:15px!important;font-weight:850!important;color:#fff!important}
+.call-window-head small{color:#c4c4ca!important}
+.call-header-right{gap:8px!important}
+.call-status-inline{max-width:min(34vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:650;color:#e3e3e6!important;padding:5px 8px;border:1px solid #3a3a40;background:#202024}
+.call-window-head .pill.live{background:#163522!important;border:1px solid #32744c!important;color:#8ce2ad!important}
+.call-main-scroll{padding:16px 18px 14px!important;gap:10px!important;overflow:auto!important}
+.call-video-stage{
+  flex:1 1 auto!important;height:auto!important;min-height:min(440px,58vh)!important;
+  background:var(--org-surface)!important;border:2px solid var(--org-line)!important;
+  border-radius:var(--org-radius)!important;box-shadow:var(--org-shadow)!important;padding:10px!important;
+}
+.call-group-grid{background:var(--org-surface)!important;border:0!important;box-shadow:none!important;gap:11px!important}
+.call-group-tile{background:var(--org-surface-2)!important;border:1px solid var(--org-line)!important;border-radius:var(--org-radius)!important;color:var(--org-ink)!important;box-shadow:2px 2px 0 rgba(0,0,0,.10)!important}
+.call-group-tile.local{border:2px solid var(--org-accent)!important}
+.call-video-placeholder{background:var(--org-surface-2)!important;color:var(--org-ink)!important}
+.call-video-placeholder .avatar{background:var(--org-accent-soft)!important;border:1px solid var(--org-line)!important;color:var(--org-ink)!important}
+.call-video-placeholder small{color:var(--org-muted)!important}
+.call-group-tile>span,.call-group-tile.local .call-local-tile-label{background:#141416!important;color:#fff!important;border:1px solid #35353a!important;border-radius:0!important}
+.call-group-tile.is-speaking{border:2px solid #23a559!important;box-shadow:0 0 0 2px #23a55940!important}
+.call-status-line{color:var(--org-ink)!important}
+.call-controls{
+  position:relative!important;display:block!important;overflow:visible!important;
+  padding:10px 14px!important;background:var(--org-surface)!important;
+  border-top:2px solid var(--org-line)!important;z-index:30!important;
+}
+.call-controls-row{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;flex-wrap:wrap}
+.call-control,.btn{
+  min-height:40px!important;padding:8px 14px!important;background:var(--org-surface-2)!important;
+  color:var(--org-ink)!important;border:1px solid var(--org-line)!important;
+  border-radius:var(--org-radius)!important;box-shadow:2px 2px 0 rgba(0,0,0,.12)!important;
+  font-size:11px!important;font-weight:750!important;letter-spacing:.005em;
+}
+.call-control{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-width:118px!important}
+.call-control:before{font-size:15px;line-height:1;opacity:.9}
+.call-control[data-call-mic]:before{content:"◉"}
+.call-control[data-call-camera]:before{content:"▣"}
+.call-control[data-call-screen]:before{content:"⇧"}
+.call-control[data-call-utility-toggle]:before{content:"⋯";font-size:19px}
+.call-control[data-call-end]:before{content:"×";font-size:19px}
+.call-control:hover,.btn:hover{background:var(--org-accent-soft)!important;color:var(--org-ink)!important}
+.call-control:active,.btn:active{transform:translate(1px,1px)!important;box-shadow:1px 1px 0 rgba(0,0,0,.12)!important}
+.call-control.is-muted{background:#f7dddd!important;border-color:#9e2b31!important;color:#7e2025!important}
+.call-control.is-sharing{background:var(--org-accent)!important;color:var(--org-accent-ink)!important}
+.call-control.end{background:#b9343a!important;border-color:#8f252b!important;color:#fff!important;box-shadow:2px 2px 0 rgba(80,0,0,.24)!important}
+.call-control.end:hover{background:#a32c32!important;color:#fff!important}
+.call-control:disabled,.btn:disabled{opacity:.6!important;cursor:not-allowed!important}
+.call-utility-popup{
+  position:absolute!important;right:13px!important;bottom:calc(100% + 10px)!important;z-index:280!important;
+  width:min(520px,calc(100vw - 38px))!important;max-height:min(72vh,680px)!important;max-height:min(72dvh,680px)!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  background:var(--org-surface)!important;color:var(--org-ink)!important;
+  border:2px solid var(--org-line)!important;border-radius:var(--org-radius)!important;
+  box-shadow:var(--org-shadow)!important;
+}
+.call-utility-popup[hidden]{display:none!important}
+.call-utility-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#141416;color:#fff;border-bottom:3px solid var(--org-accent)}
+.call-utility-head strong{display:block;font-size:13px;font-weight:850;letter-spacing:.02em}
+.call-utility-head small{display:block;margin-top:2px;font-size:10px;color:#c6c6cb}
+.call-utility-close{width:30px;height:30px;min-height:30px;padding:0;display:grid;place-items:center;background:#242428;color:#fff;border:1px solid #4a4a50;border-radius:0;font-size:20px;line-height:1;cursor:pointer}
+.call-utility-close:hover{background:var(--org-accent)!important;color:var(--org-accent-ink)!important}
+.call-utility-tabs{display:flex;gap:6px;padding:9px 11px;background:var(--org-surface-2);border-bottom:1px solid var(--org-line)}
+.call-utility-tab{flex:1;min-width:0;min-height:34px;padding:7px 9px;background:var(--org-surface)!important;color:var(--org-ink)!important;border:1px solid var(--org-line)!important;border-radius:var(--org-radius)!important;font-size:10px;font-weight:800;cursor:pointer}
+.call-utility-tab.active{background:var(--org-accent)!important;color:var(--org-accent-ink)!important;box-shadow:2px 2px 0 rgba(0,0,0,.12)!important}
+.call-utility-body{min-height:0;overflow:auto;padding:10px;background:var(--org-paper)}
+.call-utility-pane[hidden]{display:none!important}
+.call-media-settings,.call-soundboard,.call-diagnostics-panel{background:var(--org-surface)!important;color:var(--org-ink)!important;border:1px solid var(--org-line)!important;border-radius:var(--org-radius)!important;box-shadow:var(--org-shadow)!important;padding:12px!important}
+.call-media-settings-head{border-bottom:1px solid var(--org-line)!important}
+.call-media-settings-head strong,.call-media-setting-copy strong,.call-soundboard-head strong,.call-diagnostics-panel strong{color:var(--org-ink)!important;font-weight:850!important}
+.call-media-settings-head small,.call-media-setting-copy small,.call-noise-filter-status,.call-soundboard-note,.call-diagnostics-panel small,.call-diagnostics-state{color:var(--org-muted)!important}
+.call-media-setting-row{border-bottom:1px solid color-mix(in srgb,var(--org-line) 22%,transparent)!important}
+.call-switch span{background:#777!important;border-color:#555!important}
+.call-switch input:checked+span{background:var(--org-accent)!important;border-color:var(--org-line)!important}
+.call-camera-select{background:var(--org-surface)!important;color:var(--org-ink)!important;border:1px solid var(--org-line)!important;border-radius:var(--org-radius)!important}
+.call-soundboard-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.call-diagnostics-panel{font-size:11px!important;line-height:1.55!important}
+.call-connection-line,.call-quality-line{text-align:left!important;margin:5px 0!important;color:var(--org-muted)!important}
+.call-diagnostics-peer{border-top:1px solid color-mix(in srgb,var(--org-line) 22%,transparent)!important}
+.call-peer-options-trigger{background:var(--org-surface)!important;color:var(--org-ink)!important;border:1px solid var(--org-line)!important;border-radius:0!important;box-shadow:2px 2px 0 rgba(0,0,0,.16)!important}
+.call-peer-options-trigger:hover,.call-peer-options-trigger[aria-expanded="true"]{background:var(--org-accent)!important;color:var(--org-accent-ink)!important}
+.call-peer-menu{background:var(--org-surface)!important;color:var(--org-ink)!important;border:2px solid var(--org-line)!important;border-radius:var(--org-radius)!important;box-shadow:var(--org-shadow)!important}
+.call-peer-menu-title,.call-peer-menu-volume{color:var(--org-ink)!important;border-color:var(--org-line)!important}
+.call-peer-menu-volume output{color:var(--org-muted)!important}
+.call-peer-menu .btn{background:var(--org-surface-2)!important;color:var(--org-ink)!important;border-color:var(--org-line)!important}
+.call-peer-menu .btn:hover{background:var(--org-accent-soft)!important}
+.call-peer-menu .btn.danger-option{border-color:#a72f35!important;color:#9b252c!important}
+.call-screen-share-preview button{border-radius:0!important}
+.call-main-scroll>.call-video-stage{margin-bottom:0}
+
+@media(max-width:760px){
+  .call-overlay{inset:56px 0 0!important;padding:0!important}
+  .call-window{border-left:0!important;border-right:0!important;border-bottom:0!important;box-shadow:none!important;grid-template-columns:1fr!important;grid-template-rows:150px minmax(0,1fr)!important}
+  .call-sidebar{border-right:0!important;border-bottom:2px solid var(--org-line)!important}
+  .call-main{grid-column:1!important;grid-row:2!important;grid-template-rows:54px minmax(0,1fr) auto!important}
+  .call-main-scroll{padding:10px!important;gap:8px!important}
+  .call-video-stage{min-height:190px!important;height:42vh!important;padding:6px!important}
+  .call-group-grid{gap:7px!important}
+  .call-controls{padding:8px 9px max(8px,env(safe-area-inset-bottom))!important}
+  .call-controls-row{gap:6px!important;flex-wrap:nowrap!important}
+  .call-controls-row .call-control{min-width:0!important;flex:1 1 0!important;padding:8px 5px!important;font-size:10px!important;gap:5px!important}
+  .call-utility-popup{right:8px!important;width:min(480px,calc(100vw - 16px))!important;max-height:min(72vh,620px)!important;max-height:min(72dvh,620px)!important}
+}
+@media(max-width:420px){
+  #topbar{padding:0 10px!important}
+  .call-window{grid-template-rows:132px minmax(0,1fr)!important}
+  .call-main{grid-template-rows:49px minmax(0,1fr) auto!important}
+  .call-window-head{padding:0 9px!important}
+  .call-window-head strong{font-size:12px!important}
+  .call-window-head small{font-size:9px!important}
+  .call-status-inline{max-width:28vw;font-size:9px;padding:4px 5px}
+  .call-header-right{gap:4px!important}
+  .call-header-right .btn.small{min-height:28px!important;padding:4px 6px!important;font-size:9px!important}
+  .call-controls{padding:7px 6px max(7px,env(safe-area-inset-bottom))!important}
+  .call-controls-row{gap:4px!important}
+  .call-controls-row .call-control{min-height:52px!important;padding:6px 2px!important;font-size:0!important;white-space:nowrap;flex-direction:column!important;gap:2px!important}
+  .call-controls-row .call-control:before{font-size:15px!important}
+  .call-controls-row .call-control[data-call-mic]:after{content:"Mic";font-size:9px}
+  .call-controls-row .call-control[data-call-camera]:after{content:"Camera";font-size:9px}
+  .call-controls-row .call-control[data-call-screen]:after{content:"Share";font-size:9px}
+  .call-controls-row .call-control[data-call-utility-toggle]:after{content:"More";font-size:9px}
+  .call-controls-row .call-control[data-call-end]:after{content:"Leave";font-size:9px}
+  .call-utility-popup{right:5px!important;width:calc(100vw - 10px)!important;max-height:calc(100dvh - 160px)!important}
+  .call-utility-tabs{gap:4px;padding:7px}
+  .call-utility-tab{font-size:9px;padding:6px 4px}
+  .call-utility-body{padding:7px}
+  .call-media-setting-row{gap:9px!important}
+  .call-camera-select{min-width:0!important;width:100%!important;max-width:100%!important}
+}
+:root.organizer-dark .call-video-placeholder{background:var(--org-surface-2)!important;color:var(--org-ink)!important}
+:root.organizer-dark .call-group-tile>span,:root.organizer-dark .call-group-tile.local .call-local-tile-label{background:#080809!important;color:#fff!important}
+:root.organizer-dark .call-control.is-muted{background:#552126!important;color:#ffd9dc!important;border-color:#b64a51!important}
+:root.organizer-dark .call-media-setting-row{border-bottom-color:color-mix(in srgb,var(--org-line) 55%,transparent)!important}
+
 </style>
 </head>
 <body>
@@ -445,7 +615,7 @@ input,select,textarea{accent-color:var(--org-accent)}
     }
     function updateCallScreenShareUI(){
       const active=!!callRuntime.screenSharing;
-      document.querySelectorAll('[data-call-screen]').forEach(button=>{button.textContent=active?'Stop sharing':'Share screen';button.setAttribute('aria-label',active?'Stop sharing your screen':'Share your screen');});
+      document.querySelectorAll('[data-call-screen]').forEach(button=>{button.textContent=active?'Stop sharing':'Share screen';button.setAttribute('aria-label',active?'Stop sharing your screen':'Share your screen');button.setAttribute('aria-pressed',active?'true':'false');button.classList.toggle('is-sharing',active);});
       const preview=document.getElementById('callScreenSharePreview');if(preview)preview.hidden=!active;
       const tile=document.querySelector('.call-group-tile.local');if(tile)tile.classList.toggle('is-screen-sharing',active);
       const label=document.getElementById('callLocalTileLabel');if(label)label.textContent=active?'Your screen':'You';
@@ -457,7 +627,7 @@ input,select,textarea{accent-color:var(--org-accent)}
 
     // WebRTC calls use direct peer-to-peer media. Small group rooms use a mesh:
     // each participant maintains one peer connection to each other participant.
-    let callRuntime={noiseSuppressionMode:readCallNoiseSuppressionMode(),microphoneInputStream:null,noiseReductionPipeline:null,shareScreenAudio:readCallPreference('share_screen_audio',false),cameraDeviceId:(()=>{try{return localStorage.getItem('organizer_call_camera_device')||''}catch(error){return ''}})(),cameraDevices:[],screenAudioMix:null,callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupPeerSyncBusy:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],groupAvatarProfiles:{},remoteProfile:null,groupLocalOffers:{},groupLocalAnswers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},moderatedMuteIds:{},canModerate:false,moderatedMuted:false,watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:true,cameraStream:null,speakerAudioContext:null,speakerMeters:{},speakerStates:{},speakerMeterTimer:null,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},remoteProfileLoadedCallId:'',callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
+    let callRuntime={noiseSuppressionMode:readCallNoiseSuppressionMode(),microphoneInputStream:null,noiseReductionPipeline:null,shareScreenAudio:readCallPreference('share_screen_audio',false),cameraDeviceId:(()=>{try{return localStorage.getItem('organizer_call_camera_device')||''}catch(error){return ''}})(),cameraDevices:[],screenAudioMix:null,callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupPeerSyncBusy:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],groupAvatarProfiles:{},remoteProfile:null,groupLocalOffers:{},groupLocalAnswers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},moderatedMuteIds:{},canModerate:false,moderatedMuted:false,watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:true,cameraStream:null,speakerAudioContext:null,speakerMeters:{},speakerStates:{},speakerMeterTimer:null,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,utilityOpen:false,utilityTab:'settings',qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},remoteProfileLoadedCallId:'',callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
     let callPollingTimer=null,callPollingIntervalMs=0,callInboxBusyRuntime=null,callStatsTimer=null,callStatsIntervalMs=0,callStatsBusyPeers=new Set(),callStatsSnapshots={},adaptiveCallBitrate=2500000;
     const callAudioOutputs=new Map();
     function clearCallAudioOutputs(){
@@ -763,7 +933,6 @@ input,select,textarea{accent-color:var(--org-accent)}
           const watching=callRuntime.watchedStreams['one-to-one']!==false;
           stageMarkup=`<div class="call-group-grid call-one-to-one-grid"><div class="call-group-tile" data-call-speaker="one-to-one"><video id="callRemoteVideo" class="call-group-video" autoplay muted playsinline ${watching?'':'hidden'}></video><div class="call-video-placeholder" ${watching?'':'hidden'}>${callAvatarMarkup(person,'one-to-one')}<strong>${esc(person.name)}</strong><small>Camera off</small></div><div class="call-stream-hidden" id="callRemoteVideoHidden" ${watching?'hidden':''}><strong>${esc(person.name)}</strong><span>Stream hidden</span></div><audio id="callRemoteAudio" autoplay></audio>${peerOptionsMarkup(person,'one-to-one',false)}<span>${esc(person.name)}</span></div>${makeParticipantTile({id:'local',name:S.name||'You'},true)}</div>`;
         }
-        const participantLine=groupMode?`<div class="call-participant-list">${(callRuntime.groupParticipants||[]).map(person=>`<span>${esc(person.name)} · ${person.status==='joined'?'Connected':person.status==='invited'?'Invited':person.status==='declined'?'Declined':'Left'}</span>`).join('')}</div>`:'';
         const mediaSettingsMarkup=`<section class="call-media-settings" aria-label="Call media settings">
           <div class="call-media-settings-head"><strong>Audio & video settings</strong><small>These choices affect only your device unless you share media.</small></div>
           <div class="call-media-setting-row"><div class="call-media-setting-copy"><strong>Keep screen awake</strong><small>Prevents your phone from automatically dimming or locking while this call page is open. It is released when you leave the call and uses extra battery.</small><small class="call-screen-wake-status" id="callScreenWakeLockStatus">${esc(callScreenWakeLockStatusText)}</small></div><button class="btn small" type="button" data-call-wake-lock>Keep screen awake</button></div>
@@ -778,9 +947,32 @@ input,select,textarea{accent-color:var(--org-accent)}
         const rosterMarkup=rosterPeople.map(person=>{const isSelf=person.self||person.id===S.id;const detail=isSelf?(callRuntime.moderatedMuted?'Muted by an Organizer moderator':callRuntime.muted?'Your microphone is muted':'You'):(person.moderatedMuted?'Muted for everyone':person.status==='joined'?'In call':person.status==='invited'?'Invited':'Not connected');return `<div class="call-member" data-call-speaker="${isSelf?'local':esc(groupMode?person.id:'one-to-one')}">${callAvatarMarkup(isSelf?S:person,isSelf?'local':(groupMode?person.id:'one-to-one'))}<div class="call-member-copy"><strong>${esc(person.name)}${isSelf?' (you)':''}</strong><small>${esc(detail)}</small></div><span class="call-member-state">${person.status==='joined'?'●':''}</span></div>`;}).join('');
         layer.innerHTML=`<div class="call-overlay"><section class="call-window ${groupMode?'group-call-window':''}" role="dialog" aria-modal="true" aria-label="Organizer call">
           <aside class="call-sidebar"><div class="call-server-head"><div class="call-server-mark">O</div><div class="call-server-copy"><strong>Organizer</strong><small>Calling workspace</small></div></div><div class="call-sidebar-label">VOICE CHANNELS</div><div class="call-channel-row"><span class="call-channel-dot"></span><span>${groupMode?'Open group call':'Direct call'}</span><span class="pill live">LIVE</span></div><div class="call-sidebar-label">PEOPLE IN THIS CALL <span>${joined.length||rosterPeople.length}</span></div><div class="call-roster">${rosterMarkup}</div><div class="call-sidebar-bottom">Secure browser-to-browser connection<br>Up to 15 participants</div></aside>
-          <main class="call-main"><header class="call-window-head"><div><strong>${esc(callRuntime.targetName||'Organizer call')}</strong><small>Call · camera optional · ${groupMode?'Group room · adaptive quality':'Direct peer-to-peer'}</small></div><div class="call-header-right">${groupMode?'<button class="btn small" type="button" data-call-copy-invite>Copy invite link</button>':''}<span class="pill live">● ${groupMode?'GROUP CALL':'IN CALL'}</span></div></header>
-            <div class="call-main-scroll"><div class="call-video-stage ${groupMode?'call-group-stage':''}">${stageMarkup}</div>${participantLine}${mediaSettingsMarkup}${soundboardMarkup}<div id="callStatusLine" class="call-status-line">${esc(callRuntime.status||'Connecting…')}</div><div id="callConnectionLine" class="call-connection-line">${esc(callRuntime.connectionInfo||'Checking connection path…')}</div><div id="callQualityLine" class="call-quality-line">${esc(callRuntime.qualityInfo||'Waiting for media statistics…')}</div><div id="callDiagnosticsPanel" class="call-diagnostics-panel" ${callRuntime.diagnosticsOpen?'':'hidden'}><strong>Live connection diagnostics</strong><div id="callDiagnosticsLine">Collecting browser WebRTC statistics…</div><small>Each participant link is measured separately. Actual frame rate and quality can differ by device and network.</small></div></div>
-            <footer class="call-controls"><button class="call-control" type="button" data-call-mic ${callRuntime.moderatedMuted?'disabled':''}>${callRuntime.moderatedMuted?'Muted by admin':callRuntime.muted?'Unmute mic':'Mute mic'}</button><button class="call-control" type="button" data-call-camera>${callRuntime.cameraOff?'Turn camera on':'Turn camera off'}</button><button class="call-control" type="button" data-call-screen>${callRuntime.screenSharing?'Stop sharing':'Share screen'}</button><button class="call-control" type="button" data-call-diagnostics>${callRuntime.diagnosticsOpen?'Hide diagnostics':'Diagnostics'}</button><button class="call-control end" type="button" data-call-end>${groupMode?'Leave call':'End call'}</button></footer>
+          <main class="call-main"><header class="call-window-head"><div><strong>${esc(callRuntime.targetName||'Organizer call')}</strong><small>Call · camera optional · ${groupMode?'Group room · adaptive quality':'Direct peer-to-peer'}</small></div><div class="call-header-right"><span id="callStatusLine" class="call-status-inline" aria-live="polite">${esc(callRuntime.status||'Connecting…')}</span>${groupMode?'<button class="btn small" type="button" data-call-copy-invite>Copy invite link</button>':''}<span class="pill live">● ${groupMode?'GROUP CALL':'IN CALL'}</span></div></header>
+            <div class="call-main-scroll"><div class="call-video-stage ${groupMode?'call-group-stage':''}">${stageMarkup}</div></div>
+            <footer class="call-controls">
+              <div class="call-utility-popup" id="callUtilityPopup" role="dialog" aria-label="More call options" ${callRuntime.utilityOpen?'':'hidden'}>
+                <div class="call-utility-head"><div><strong>Call options</strong><small>Audio, devices and connection details</small></div><button class="call-utility-close" type="button" data-call-utility-close aria-label="Close call options">×</button></div>
+                <div class="call-utility-tabs" role="tablist" aria-label="Call options sections">
+                  <button class="call-utility-tab ${callRuntime.utilityTab==='settings'?'active':''}" type="button" role="tab" aria-selected="${callRuntime.utilityTab==='settings'?'true':'false'}" data-call-utility-tab="settings">Audio & video</button>
+                  <button class="call-utility-tab ${callRuntime.utilityTab==='soundboard'?'active':''}" type="button" role="tab" aria-selected="${callRuntime.utilityTab==='soundboard'?'true':'false'}" data-call-utility-tab="soundboard">Soundboard</button>
+                  <button class="call-utility-tab ${callRuntime.utilityTab==='diagnostics'?'active':''}" type="button" role="tab" aria-selected="${callRuntime.utilityTab==='diagnostics'?'true':'false'}" data-call-utility-tab="diagnostics">Diagnostics</button>
+                </div>
+                <div class="call-utility-body">
+                  <section class="call-utility-pane" role="tabpanel" data-call-utility-pane="settings" ${callRuntime.utilityTab==='settings'?'':'hidden'}>${mediaSettingsMarkup}</section>
+                  <section class="call-utility-pane" role="tabpanel" data-call-utility-pane="soundboard" ${callRuntime.utilityTab==='soundboard'?'':'hidden'}>${soundboardMarkup}</section>
+                  <section class="call-utility-pane" role="tabpanel" data-call-utility-pane="diagnostics" ${callRuntime.utilityTab==='diagnostics'?'':'hidden'}>
+                    <div id="callDiagnosticsPanel" class="call-diagnostics-panel"><strong>Live connection diagnostics</strong><div id="callConnectionLine" class="call-connection-line">${esc(callRuntime.connectionInfo||'Checking connection path…')}</div><div id="callQualityLine" class="call-quality-line">${esc(callRuntime.qualityInfo||'Waiting for media statistics…')}</div><div id="callDiagnosticsLine">Collecting browser WebRTC statistics…</div><small>Each participant link is measured separately. Actual frame rate and quality depend on device and network conditions.</small></div>
+                  </section>
+                </div>
+              </div>
+              <div class="call-controls-row">
+                <button class="call-control ${callRuntime.muted||callRuntime.moderatedMuted?'is-muted':''}" type="button" data-call-mic ${callRuntime.moderatedMuted?'disabled':''} aria-label="${callRuntime.muted||callRuntime.moderatedMuted?'Unmute microphone':'Mute microphone'}" aria-pressed="${callRuntime.muted||callRuntime.moderatedMuted?'true':'false'}">${callRuntime.moderatedMuted?'Muted by admin':callRuntime.muted?'Unmute mic':'Mute mic'}</button>
+                <button class="call-control" type="button" data-call-camera aria-label="${callRuntime.cameraOff?'Turn camera on':'Turn camera off'}" aria-pressed="${!callRuntime.cameraOff?'true':'false'}">${callRuntime.cameraOff?'Turn camera on':'Turn camera off'}</button>
+                <button class="call-control ${callRuntime.screenSharing?'is-sharing':''}" type="button" data-call-screen aria-label="${callRuntime.screenSharing?'Stop sharing your screen':'Share your screen'}" aria-pressed="${callRuntime.screenSharing?'true':'false'}">${callRuntime.screenSharing?'Stop sharing':'Share screen'}</button>
+                <button class="call-control" type="button" data-call-utility-toggle aria-label="More call options" aria-expanded="${callRuntime.utilityOpen?'true':'false'}" aria-controls="callUtilityPopup">More</button>
+                <button class="call-control end" type="button" data-call-end aria-label="${groupMode?'Leave call':'End call'}">${groupMode?'Leave call':'End call'}</button>
+              </div>
+            </footer>
           </main></section></div>`;
         bindCallMediaElements();
         updateCallScreenWakeLockUI();
@@ -1825,7 +2017,7 @@ input,select,textarea{accent-color:var(--org-accent)}
       if(callRuntime.localStream)callRuntime.localStream.getTracks().forEach(track=>track.stop());
       if(callRuntime.microphoneInputStream&&callRuntime.microphoneInputStream!==callRuntime.localStream)callRuntime.microphoneInputStream.getTracks().forEach(track=>{try{track.stop();}catch(error){}});
       disposeCallNoisePipeline(callRuntime.noiseReductionPipeline);
-      callRuntime={noiseSuppressionMode:readCallNoiseSuppressionMode(),microphoneInputStream:null,noiseReductionPipeline:null,shareScreenAudio:readCallPreference('share_screen_audio',false),cameraDeviceId:(()=>{try{return localStorage.getItem('organizer_call_camera_device')||''}catch(error){return ''}})(),cameraDevices:[],screenAudioMix:null,callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupPeerSyncBusy:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],groupAvatarProfiles:{},remoteProfile:null,groupLocalOffers:{},groupLocalAnswers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},moderatedMuteIds:{},canModerate:false,moderatedMuted:false,watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:true,cameraStream:null,speakerAudioContext:null,speakerMeters:{},speakerStates:{},speakerMeterTimer:null,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},remoteProfileLoadedCallId:'',callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
+      callRuntime={noiseSuppressionMode:readCallNoiseSuppressionMode(),microphoneInputStream:null,noiseReductionPipeline:null,shareScreenAudio:readCallPreference('share_screen_audio',false),cameraDeviceId:(()=>{try{return localStorage.getItem('organizer_call_camera_device')||''}catch(error){return ''}})(),cameraDevices:[],screenAudioMix:null,callId:'',roomId:'',isGroup:false,groupSize:0,mode:'',peer:null,peerDataChannel:null,groupPeers:{},groupPeerSyncBusy:{},groupDataChannels:{},groupVideoSenders:{},groupRemoteStreams:{},groupRemoteAudioStreams:{},groupParticipants:[],groupAvatarProfiles:{},remoteProfile:null,groupLocalOffers:{},groupLocalAnswers:{},groupCandidateCursors:{},groupPendingCandidates:{},groupQuality:{},groupAdaptiveBitrates:{},peerAudioSettings:{},moderatedMuteIds:{},canModerate:false,moderatedMuted:false,watchedStreams:{},soundboardMuted:false,soundboardCursor:0,playedSoundboardEvents:new Set(),soundboardAudioPlayers:[],incoming:null,incomingGroup:null,candidateCursor:0,pendingCandidates:[],polling:false,muted:false,cameraOff:true,cameraStream:null,speakerAudioContext:null,speakerMeters:{},speakerStates:{},speakerMeterTimer:null,status:'',targetName:'',isCaller:false,connectionInfo:'Network path will be shown when connected.',videoSender:null,screenStream:null,screenSharing:false,diagnosticsOpen:false,utilityOpen:false,utilityTab:'settings',qualityInfo:'Waiting for media statistics…',peerVideoRequests:{},pendingPeerControls:{},iceConfig:null,turnConfigured:false,groupConnectionGenerations:{},groupPeerRecoveryTimers:{},groupPeerRecoveryBusy:{},groupPeerRestartAttempts:{},remoteProfileLoadedCallId:'',callGeneration:null,recoveryAttempts:0,recoveryTimer:null,restartBusy:false};
       pendingCallModerationActions.clear();
       renderCallOverlay();
       if(!options.skipBridgeClose)bridgeCloseSession().catch(error=>console.warn('Call session cleanup will expire automatically.',error));
@@ -1870,7 +2062,7 @@ input,select,textarea{accent-color:var(--org-accent)}
       if(!callRuntime.localStream)return;
       if(callRuntime.moderatedMuted){showMessage('An Organizer moderator has muted your microphone for everyone. A moderator must unmute you before you can speak.');return;}
       callRuntime.muted=!callRuntime.muted;syncLocalCallMicrophoneEnabled();
-      const button=document.querySelector('[data-call-mic]');if(button){button.textContent=callRuntime.muted?'Unmute mic':'Mute mic';button.setAttribute('aria-pressed',callRuntime.muted?'true':'false');}
+      const button=document.querySelector('[data-call-mic]');if(button){button.textContent=callRuntime.muted?'Unmute mic':'Mute mic';button.setAttribute('aria-pressed',callRuntime.muted?'true':'false');button.setAttribute('aria-label',callRuntime.muted?'Unmute microphone':'Mute microphone');button.classList.toggle('is-muted',callRuntime.muted||callRuntime.moderatedMuted);}
       if(callRuntime.muted||callRuntime.moderatedMuted)setCallSpeakerState('local',false);
       callSetStatus(callRuntime.muted?'Microphone muted locally.':'Microphone unmuted.');
     }
@@ -1926,8 +2118,30 @@ input,select,textarea{accent-color:var(--org-accent)}
       }
       updateCallCameraButton();
     }
-    function updateCallCameraButton(){const button=document.querySelector('[data-call-camera]');if(button)button.textContent=callRuntime.cameraOff?'Turn camera on':'Turn camera off';}
-    function toggleCallDiagnostics(){callRuntime.diagnosticsOpen=!callRuntime.diagnosticsOpen;const panel=document.getElementById('callDiagnosticsPanel'),button=document.querySelector('[data-call-diagnostics]');if(panel)panel.hidden=!callRuntime.diagnosticsOpen;if(button)button.textContent=callRuntime.diagnosticsOpen?'Hide diagnostics':'Diagnostics';if(callRuntime.diagnosticsOpen)refreshAllCallStats();}
+    function updateCallCameraButton(){const button=document.querySelector('[data-call-camera]');if(button){button.textContent=callRuntime.cameraOff?'Turn camera on':'Turn camera off';button.setAttribute('aria-pressed',callRuntime.cameraOff?'false':'true');button.setAttribute('aria-label',callRuntime.cameraOff?'Turn camera on':'Turn camera off');}}
+    function setCallUtilityTab(tab){
+      const allowed=['settings','soundboard','diagnostics'];
+      if(!allowed.includes(tab))tab='settings';
+      callRuntime.utilityTab=tab;callRuntime.utilityOpen=true;callRuntime.diagnosticsOpen=tab==='diagnostics';
+      const popup=document.getElementById('callUtilityPopup');if(popup)popup.hidden=false;
+      document.querySelectorAll('[data-call-utility-tab]').forEach(button=>{
+        const active=button.dataset.callUtilityTab===tab;
+        button.classList.toggle('active',active);button.setAttribute('aria-selected',active?'true':'false');
+      });
+      document.querySelectorAll('[data-call-utility-pane]').forEach(panel=>{panel.hidden=panel.dataset.callUtilityPane!==tab;});
+      const toggle=document.querySelector('[data-call-utility-toggle]');if(toggle)toggle.setAttribute('aria-expanded','true');
+      if(tab==='diagnostics')refreshAllCallStats();
+    }
+    function closeCallUtility(){
+      callRuntime.utilityOpen=false;
+      const popup=document.getElementById('callUtilityPopup');if(popup)popup.hidden=true;
+      const toggle=document.querySelector('[data-call-utility-toggle]');if(toggle)toggle.setAttribute('aria-expanded','false');
+    }
+    function toggleCallUtility(){
+      if(callRuntime.utilityOpen){closeCallUtility();return;}
+      setCallUtilityTab(callRuntime.utilityTab||'settings');
+    }
+    function toggleCallDiagnostics(){setCallUtilityTab('diagnostics');}
     async function closeOrganizerOneToOnePeer(){
       const pc=callRuntime.peer;if(pc){try{pc.ontrack=null;pc.onicecandidate=null;pc.onconnectionstatechange=null;pc.close()}catch(e){}}
       if(callRuntime.peerDataChannel){try{callRuntime.peerDataChannel.close()}catch(e){}}
@@ -2164,6 +2378,9 @@ input,select,textarea{accent-color:var(--org-accent)}
     }
     document.addEventListener('click',event=>{
       const target=event.target.closest('button');if(!target)return;
+      if(target.hasAttribute('data-call-utility-toggle')){toggleCallUtility();return;}
+      if(target.hasAttribute('data-call-utility-close')){closeCallUtility();return;}
+      if(target.hasAttribute('data-call-utility-tab')){setCallUtilityTab(target.dataset.callUtilityTab);return;}
       if(target.hasAttribute('data-call-peer-options')){toggleCallPeerOptions(target);return;}
       if(target.hasAttribute('data-call-mic')){toggleCallMicrophone();return;}
       if(target.hasAttribute('data-call-camera')){toggleCallCamera();return;}
@@ -2184,9 +2401,10 @@ input,select,textarea{accent-color:var(--org-accent)}
     });
     document.addEventListener('click',event=>{
       if(!event.target.closest('.call-peer-options-wrap'))closeCallPeerOptionMenus();
+      if(!event.target.closest('.call-utility-popup')&&!event.target.closest('[data-call-utility-toggle]'))closeCallUtility();
     });
     document.addEventListener('keydown',event=>{
-      if(event.key==='Escape')closeCallPeerOptionMenus();
+      if(event.key==='Escape'){closeCallPeerOptionMenus();closeCallUtility();}
     });
     document.addEventListener('scroll',positionOpenCallPeerMenus,true);
     window.addEventListener('resize',positionOpenCallPeerMenus);
