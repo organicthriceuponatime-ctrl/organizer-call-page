@@ -1766,7 +1766,7 @@ input[type=range]{accent-color:var(--call-accent)!important}
           const volume=Math.max(0,Math.min(2.5,Number(setting.volume??1)));
           const watching=callRuntime.watchedStreams[personId]!==false;
           const moderated=callRuntime.moderatedMuteIds?.[personId]||person.moderatedMuted===true;
-          return `<div class="call-peer-options-wrap"><button class="call-peer-options-trigger" type="button" data-call-peer-options data-call-peer-id="${esc(personId)}" aria-label="Options for ${esc(person.name)}" aria-expanded="false" title="Participant options">⋯</button><div class="call-peer-menu" data-call-peer-menu hidden role="group" aria-label="Options for ${esc(person.name)}"><div class="call-peer-menu-title">${esc(person.name)} · options</div><label class="call-peer-menu-volume" for="call-volume-${esc(personId)}"><span>Volume</span><output data-call-stream-volume-label="${esc(personId)}">${Math.round(volume*100)}%</output></label><input id="call-volume-${esc(personId)}" type="range" min="0" max="2.5" step="0.05" value="${volume}" data-call-stream-volume="${esc(personId)}" aria-label="${esc(person.name)} volume"><button class="btn small" type="button" data-call-peer-mute="${esc(personId)}" aria-pressed="${setting.muted?'true':'false'}" aria-label="${setting.muted?'Unmute this participant for you':'Mute this participant for you'}">${setting.muted?'Unmute for me':'Mute for me'}</button><button class="btn small" type="button" data-call-watch-stream="${esc(personId)}">${watching?'Stop watching video':'Watch video'}</button>${allowModeration?`<button class="btn small danger-option" type="button" data-call-moderate-mute="${esc(personId)}" data-call-moderate-value="${moderated?'false':'true'}">${moderated?'Unmute for everyone':'Mute for everyone'}</button>`:''}</div></div>`;
+          return `<div class="call-peer-options-wrap"><button class="call-peer-options-trigger" type="button" data-call-peer-options data-call-peer-id="${esc(personId)}" aria-label="Options for ${esc(person.name)}" aria-expanded="false" title="Participant options">⋯</button><div class="call-peer-menu" data-call-peer-menu hidden role="group" aria-label="Options for ${esc(person.name)}"><div class="call-peer-menu-title">${esc(person.name)} · options</div><label class="call-peer-menu-volume" for="call-volume-${esc(personId)}"><span>Volume</span><output data-call-stream-volume-label="${esc(personId)}">${Math.round(volume*100)}%</output></label><input id="call-volume-${esc(personId)}" type="range" min="0" max="2.5" step="0.05" value="${volume}" data-call-stream-volume="${esc(personId)}" aria-label="${esc(person.name)} volume"><button class="btn small" type="button" data-call-peer-mute="${esc(personId)}" aria-pressed="${setting.muted?'true':'false'}" aria-label="${setting.muted?'Unmute this participant for you':'Mute this participant for you'}">${setting.muted?'Unmute for me':'Mute for me'}</button><button class="btn small" type="button" data-call-watch-stream="${esc(personId)}">${watching?'Stop watching video':'Watch video'}</button>${allowModeration?`<button class="btn small danger-option" type="button" data-call-moderate-mute="${esc(personId)}" data-call-moderate-value="${moderated?'false':'true'}">${moderated?'Unmute for everyone':'Mute for everyone'}</button><button class="btn small danger-option" type="button" data-call-kick="${esc(personId)}">Remove from call</button>`:''}</div></div>`;
         };
         const makeParticipantTile=(person,isLocal=false)=>{
           const personId=isLocal?'local':person.id,watching=isLocal||callRuntime.watchedStreams[person.id]!==false;
@@ -2641,6 +2641,8 @@ input[type=range]{accent-color:var(--call-accent)!important}
         }
         return {...next,...(callRuntime.groupAvatarProfiles[person.id]||{})};
       });
+      const selfStatus=participants.find(person=>person.id===S.id)?.status;
+      if(callRuntime.isGroup&&selfStatus&&selfStatus!=='joined'){callSetStatus(selfStatus==='kicked'?'You were removed from this call.':'You are no longer in this call.');finishCallLocal({reason:selfStatus==='kicked'?'kicked':'removed'});return;}
       const joined=participants.filter(person=>person.status==='joined'),remotes=joined.filter(person=>person.id!==S.id);
       const signature=participants.map(person=>[person.id,person.status,person.moderatedMuted===true?'muted':'live',person.name||''].join(':')).join('|');
       const oldSignature=(callRuntime.groupParticipants||[]).map(person=>[person.id,person.status,person.moderatedMuted===true?'muted':'live',person.name||''].join(':')).join('|');
@@ -2972,6 +2974,24 @@ input[type=range]{accent-color:var(--call-accent)!important}
       if(callRuntime.muted||callRuntime.moderatedMuted)setCallSpeakerState('local',false);
       callSetStatus(callRuntime.muted?'Microphone muted locally.':'Microphone unmuted.');
     }
+    async function kickCallParticipant(personId){
+      if(!callRuntime.isGroup||!callRuntime.canModerate||!callRuntime.roomId)return;
+      const participant=(callRuntime.groupParticipants||[]).find(person=>person.id===personId&&person.status==='joined');
+      if(!participant||personId===S.id)return;
+      if(!window.confirm(`Remove ${participant.name||'this participant'} from the call?`))return;
+      const buttons=[...document.querySelectorAll(`[data-call-kick="${CSS.escape(personId)}"]`)];
+      buttons.forEach(button=>{button.disabled=true;button.textContent='Removing…';});
+      try{
+        await callApiWithRetry('groupKick',{roomId:callRuntime.roomId,participantId:personId},3);
+        callSetStatus(`${participant.name||'Participant'} was removed from the call.`);
+        closeCallPeerOptionMenus();
+        await pollOrganizerGroupCall(true);
+      }catch(error){
+        buttons.forEach(button=>{button.disabled=false;button.textContent='Remove from call';});
+        callSetStatus('Could not remove participant: '+(error.message||'unknown error'));
+      }
+    }
+
     async function setCallParticipantModeration(personId,muted){
       if(!callRuntime.isGroup||!callRuntime.canModerate||!callRuntime.roomId)return;
       const participant=(callRuntime.groupParticipants||[]).find(person=>person.id===personId);
@@ -3311,6 +3331,7 @@ input[type=range]{accent-color:var(--call-accent)!important}
       if(target.hasAttribute('data-call-watch-stream')){toggleGroupStreamWatch(target.dataset.callWatchStream);return;}
       if(target.hasAttribute('data-call-peer-mute')){toggleCallPeerAudioMute(target.dataset.callPeerMute);return;}
       if(target.hasAttribute('data-call-moderate-mute')){setCallParticipantModeration(target.dataset.callModerateMute,target.dataset.callModerateValue==='true');return;}
+      if(target.hasAttribute('data-call-kick')){kickCallParticipant(target.dataset.callKick);return;}
       if(target.hasAttribute('data-call-accept')){acceptOrganizerCall();return;}
       if(target.hasAttribute('data-call-decline')){declineOrganizerCall();return;}
       if(target.hasAttribute('data-call-group-accept')){acceptOrganizerGroupCall();return;}
