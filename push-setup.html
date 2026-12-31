@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17191d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Organizer Alerts">
+  <link rel="apple-touch-icon" href="./organizer-push-icon-192.png">
+  <title>Organizer Notifications</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#111318;color:#f4f5f7}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#242832,#111318 64%)}
+    main{width:min(100%,460px);padding:28px;border:1px solid #363b46;border-radius:18px;background:#1a1e26;box-shadow:0 18px 60px #0007}
+    .mark{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#2a303b;color:#f4f5f7;font-size:25px;font-weight:800;margin-bottom:20px}
+    h1{font-size:23px;margin:0 0 9px}p{font-size:14px;line-height:1.55;color:#b9c0cc}
+    button{width:100%;border:0;border-radius:10px;padding:13px 16px;margin-top:14px;background:#e8eaf0;color:#16191f;font-size:15px;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:15px;padding:12px;border-radius:9px;background:#252b35;font-size:13px;line-height:1.5;color:#d6dce5;white-space:pre-wrap}
+    .small{font-size:12px;color:#8993a3;margin-top:18px}.error{color:#ffb5ad}.ok{color:#b7edc5}
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-messaging-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+</head>
+<body>
+<main>
+  <div class="mark">O</div>
+  <h1>Organizer notifications</h1>
+  <p>Enable alerts for this phone or computer. Organizer can notify this device about the updates you have selected, even when the main Organizer page is closed.</p>
+  <button id="enable" type="button">Enable notifications on this device</button>
+  <div id="status" class="status" role="status">Open this page from Organizer Settings → Phone and computer notifications. The setup link is temporary and belongs to your signed-in account.</div>
+  <p class="small">Your device registration is sent directly to Organizer through a one-time setup ticket. It is not written into this public website. Do not share this temporary setup link.</p>
+</main>
+<script>
+(() => {
+  const button = document.getElementById('enable');
+  const statusBox = document.getElementById('status');
+  const fragment = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const ticket = fragment.get('ticket') || '';
+  const apiUrl = fragment.get('api') || '';
+  const status = (message, cls='') => { statusBox.textContent=message; statusBox.className='status '+cls; };
+  const isConfigured = () => {
+    const c=window.ORGANIZER_FIREBASE_CONFIG||{};
+    return c.apiKey && !String(c.apiKey).startsWith('REPLACE_') && c.projectId && !String(c.projectId).startsWith('REPLACE_') &&
+      c.messagingSenderId && !String(c.messagingSenderId).startsWith('REPLACE_') && c.appId && !String(c.appId).startsWith('REPLACE_') &&
+      window.ORGANIZER_FIREBASE_VAPID_KEY && !String(window.ORGANIZER_FIREBASE_VAPID_KEY).startsWith('REPLACE_');
+  };
+  function jsonpStatus(){
+    return new Promise((resolve,reject)=>{
+      const callback='orgpush_'+Array.from(crypto.getRandomValues(new Uint8Array(16))).map(v=>v.toString(16).padStart(2,'0')).join('');
+      const script=document.createElement('script');
+      const timeout=setTimeout(()=>{cleanup();reject(new Error('Organizer did not confirm the device registration.'))},4500);
+      function cleanup(){clearTimeout(timeout);try{delete window[callback]}catch(e){window[callback]=undefined}script.remove();}
+      window[callback]=value=>{cleanup();resolve(value||{});};
+      script.onerror=()=>{cleanup();reject(new Error('Could not verify the registration with Organizer.'))};
+      script.src=apiUrl+'?pushBridge=status&ticket='+encodeURIComponent(ticket)+'&callback='+callback;
+      document.head.appendChild(script);
+    });
+  }
+  async function waitForServer(){
+    for(let i=0;i<10;i++){
+      try{const result=await jsonpStatus();if(result.registered)return true;if(result.error)throw new Error(result.error);}catch(e){if(i===9)throw e;}
+      await new Promise(resolve=>setTimeout(resolve,700));
+    }
+    throw new Error('Organizer has not confirmed the registration yet. Return to Organizer Settings and refresh; if this device is not listed, start setup again.');
+  }
+  button.addEventListener('click', async () => {
+    if(button.disabled)return;
+    if(!ticket || !/^https:\/\//i.test(apiUrl)){status('This page was not opened from a valid Organizer setup link. Return to Organizer Settings and start setup again.','error');return;}
+    if(!isConfigured()){status('Firebase has not been configured yet. The public Firebase values in firebase-config.js and the VAPID public key must be filled in first.','error');return;}
+    if(!('serviceWorker' in navigator) || !('Notification' in window)){status('This browser does not support the required web push features. Try a supported browser and a secure HTTPS page.','error');return;}
+    button.disabled=true;status('Requesting permission…');
+    try{
+      const permission=await Notification.requestPermission();
+      if(permission!=='granted')throw new Error(permission==='denied'?'Notifications are blocked in this browser. Change the site permission in browser settings and try again.':'Notification permission was not granted.');
+      const supported=await firebase.messaging.isSupported();
+      if(!supported)throw new Error('Firebase Messaging is not supported in this browser context. On iPhone or iPad, add this page to the Home Screen and open the installed app before enabling.');
+      const registration=await navigator.serviceWorker.register('./firebase-messaging-sw.js',{scope:'./'});
+      await navigator.serviceWorker.ready;
+      const app=firebase.apps.length?firebase.app():firebase.initializeApp(window.ORGANIZER_FIREBASE_CONFIG);
+      const messaging=firebase.messaging(app);
+      const deviceToken=await messaging.getToken({vapidKey:window.ORGANIZER_FIREBASE_VAPID_KEY,serviceWorkerRegistration:registration});
+      if(!deviceToken)throw new Error('The browser did not create a push registration token.');
+      let label='Browser device';
+      const ua=navigator.userAgent||'';
+      if(/iPhone|iPad|iPod/i.test(ua))label='iPhone or iPad';
+      else if(/Android/i.test(ua))label='Android phone or tablet';
+      else if(/Windows/i.test(ua))label='Windows computer';
+      else if(/Macintosh|Mac OS X/i.test(ua))label='Mac computer';
+      const request=await fetch(apiUrl+'?pushBridge=subscribe',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({ticket,token:deviceToken,label})});
+      // no-cors intentionally hides the response; a ticket-only JSONP check
+      // confirms success without exposing the device token in a URL.
+      await waitForServer();
+      status('Notifications are enabled on this device. You can return to Organizer.','ok');
+      button.textContent='Notifications enabled';
+      try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+      if(window.opener&&!window.opener.closed){try{window.opener.postMessage({type:'organizer-push-registered'},'*');}catch(e){}}
+    }catch(error){status(error.message||'Notification setup failed. Return to Organizer and try again.','error');button.disabled=false;}
+  });
+  if(!ticket)status('Open this page using the temporary link from Organizer Settings. If you already enabled notifications here, they can continue working; return to Organizer to create a fresh setup link if you need to register again.');
+})();
+</script>
+</body>
+</html>
