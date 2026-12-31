@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-organizer-call-build="2026.12.31-v5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1193,6 +1193,19 @@ input[type=range]{accent-color:var(--call-accent)!important}
   .call-controls-row .call-control{min-height:43px!important;}
   .call-main-scroll{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important;}
 }
+
+/* V5 interaction overrides: make participant options discoverable and the audio
+   unlock control reliably reachable above the video stage and scroll container. */
+.call-peer-options-trigger{opacity:1!important;pointer-events:auto!important;cursor:pointer!important;z-index:16!important;}
+.call-peer-options-wrap{pointer-events:auto!important;z-index:16!important;}
+.call-peer-menu{z-index:10020!important;pointer-events:auto!important;}
+.call-audio-unlock-banner{position:fixed!important;top:8px!important;left:50%!important;transform:translateX(-50%)!important;width:max-content!important;max-width:calc(100vw - 24px)!important;min-height:44px!important;padding:8px 12px!important;z-index:10010!important;pointer-events:auto!important;isolation:isolate!important;}
+.call-audio-unlock-banner>button{min-height:36px!important;position:relative!important;z-index:10011!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;}
+.call-group-tile[data-call-stream-tile]>.call-video-placeholder{pointer-events:none!important;}
+.call-group-tile[data-call-stream-tile]>.call-peer-options-wrap{pointer-events:auto!important;}
+.call-avatar-image{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;}
+
+ .call-moderator-pill{background:#3b2024!important;border:1px solid #8b3d46!important;color:#ffbdc2!important;font-weight:850!important;letter-spacing:.06em!important;}
 </style>
 
 </head>
@@ -1278,8 +1291,9 @@ input[type=range]{accent-color:var(--call-accent)!important}
     function callAvatarMarkup(person={},key=''){
       const shape=person.avatarShape==='square'?' square':'';
       const photo=callSafeAvatarData(person.avatarData);
-      const content=photo?`<img class="call-avatar-image" src="${esc(photo)}" alt="" loading="eager" referrerpolicy="no-referrer">`:esc(initials(person.name||'User'));
-      return `<div class="avatar call-avatar${shape}" data-call-avatar="${esc(key)}">${content}</div>`;
+      const fallback=esc(initials(person.name||'User'));
+      const content=photo?`<img class="call-avatar-image" src="${esc(photo)}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">`:fallback;
+      return `<div class="avatar call-avatar${shape}" data-call-avatar="${esc(String(key))}" aria-label="${esc(person.name||'Participant')} profile picture">${content}</div>`;
     }
     function updateCallAvatar(personId,person={}){
       const key=String(personId);
@@ -1289,7 +1303,7 @@ input[type=range]{accent-color:var(--call-accent)!important}
         const photo=callSafeAvatarData(person.avatarData);
         node.innerHTML=photo?`<img class="call-avatar-image" src="${esc(photo)}" alt="" loading="eager" referrerpolicy="no-referrer">`:esc(initials(person.name||'User'));
         const image=node.querySelector('img.call-avatar-image');
-        if(image)image.addEventListener('error',()=>{if(image.isConnected)node.textContent=esc(initials(person.name||'User'));},{once:true});
+        if(image)image.addEventListener('error',()=>{if(image.isConnected)node.textContent=initials(person.name||'User');},{once:true});
       });
     }
     function readCallPreference(key,fallback){
@@ -1784,7 +1798,7 @@ input[type=range]{accent-color:var(--call-accent)!important}
           const volume=Math.max(0,Math.min(2.5,Number(setting.volume??1)));
           const watching=callRuntime.watchedStreams[personId]!==false;
           const moderated=callRuntime.moderatedMuteIds?.[personId]||person.moderatedMuted===true;
-          return `<div class="call-peer-options-wrap"><button class="call-peer-options-trigger" type="button" data-call-peer-options data-call-peer-id="${esc(personId)}" aria-label="Options for ${esc(person.name)}" aria-expanded="false" title="Participant options">⋯</button><div class="call-peer-menu" data-call-peer-menu hidden role="group" aria-label="Options for ${esc(person.name)}"><div class="call-peer-menu-title">${esc(person.name)} · options</div><label class="call-peer-menu-volume" for="call-volume-${esc(personId)}-${menuKey}"><span>Volume</span><output data-call-stream-volume-label="${esc(personId)}">${Math.round(volume*100)}%</output></label><input id="call-volume-${esc(personId)}-${menuKey}" type="range" min="0" max="2.5" step="0.05" value="${volume}" data-call-stream-volume="${esc(personId)}" aria-label="${esc(person.name)} volume"><button class="btn small" type="button" data-call-peer-mute="${esc(personId)}" aria-pressed="${setting.muted?'true':'false'}" aria-label="${setting.muted?'Unmute this participant for you':'Mute this participant for you'}">${setting.muted?'Unmute for me':'Mute for me'}</button><button class="btn small" type="button" data-call-watch-stream="${esc(personId)}">${watching?'Stop watching video':'Watch video'}</button>${allowModeration?`<button class="btn small danger-option" type="button" data-call-moderate-mute="${esc(personId)}" data-call-moderate-value="${moderated?'false':'true'}">${moderated?'Unmute for everyone':'Mute for everyone'}</button><button class="btn small danger-option" type="button" data-call-kick="${esc(personId)}">Remove from call</button>`:''}</div></div>`;
+          return `<div class="call-peer-options-wrap"><button class="call-peer-options-trigger" type="button" data-call-peer-options data-call-peer-id="${esc(personId)}" aria-label="Options for ${esc(person.name)}" aria-expanded="false" title="Participant options">⋯</button><div class="call-peer-menu" data-call-peer-menu hidden role="group" aria-label="Options for ${esc(person.name)}"><div class="call-peer-menu-title">${esc(person.name)} · options</div><label class="call-peer-menu-volume" for="call-volume-${esc(personId)}-${menuKey}"><span>Volume</span><output data-call-stream-volume-label="${esc(personId)}">${Math.round(volume*100)}%</output></label><input id="call-volume-${esc(personId)}-${menuKey}" type="range" min="0" max="2.5" step="0.05" value="${volume}" data-call-stream-volume="${esc(personId)}" aria-label="${esc(person.name)} volume"><button class="btn small" type="button" data-call-peer-mute="${esc(personId)}" aria-pressed="${setting.muted?'true':'false'}" aria-label="${setting.muted?'Unmute this participant for you':'Mute this participant for you'}">${setting.muted?'Unmute for me':'Mute for me'}</button><button class="btn small" type="button" data-call-watch-stream="${esc(personId)}">${watching?'Stop watching video':'Watch video'}</button>${allowModeration?`<button class="btn small danger-option" type="button" data-call-moderate-mute="${esc(personId)}" data-call-moderate-value="${moderated?'false':'true'}">${moderated?'Unmute for everyone':'Mute for everyone'}</button><button class="btn small danger-option" type="button" data-call-kick="${esc(personId)}">Kick from call</button>`:''}</div></div>`;
         };
         const makeParticipantTile=(person,isLocal=false)=>{
           const personId=isLocal?'local':person.id,watching=isLocal||callRuntime.watchedStreams[person.id]!==false;
@@ -1812,7 +1826,7 @@ input[type=range]{accent-color:var(--call-accent)!important}
         const rosterMarkup=rosterPeople.map(person=>{const isSelf=person.self||person.id===S.id;const personId=groupMode?person.id:'one-to-one';const detail=isSelf?(callRuntime.moderatedMuted?'Muted by an Organizer moderator':callRuntime.muted?'Your microphone is muted':'You'):(person.moderatedMuted?'Muted for everyone':person.status==='joined'?'In call':person.status==='invited'?'Invited':'Not connected');return `<div class="call-member" data-call-speaker="${isSelf?'local':esc(personId)}">${callAvatarMarkup(isSelf?S:person,isSelf?'local':personId)}<div class="call-member-copy"><strong>${esc(person.name)}${isSelf?' (you)':''}</strong><small>${esc(detail)}</small></div><span class="call-member-state">${person.status==='joined'?'●':''}</span>${!isSelf&&groupMode?peerOptionsMarkup(person,personId,callRuntime.canModerate,'roster'):''}</div>`;}).join('');
         layer.innerHTML=`<div class="call-overlay"><section class="call-window ${groupMode?'group-call-window':''}" role="dialog" aria-modal="true" aria-label="Organizer call">
           <aside class="call-sidebar"><div class="call-server-head"><div class="call-server-mark">O</div><div class="call-server-copy"><strong>Organizer</strong><small>Calling workspace</small></div></div><div class="call-sidebar-label">VOICE CHANNELS</div><div class="call-channel-row"><span class="call-channel-dot"></span><span>${groupMode?'Open group call':'Direct call'}</span><span class="pill live">LIVE</span></div><div class="call-sidebar-label">PEOPLE IN THIS CALL <span>${joined.length||rosterPeople.length}</span></div><div class="call-roster">${rosterMarkup}</div><div class="call-sidebar-bottom">Secure browser-to-browser connection<br>Up to 15 participants</div></aside>
-          <main class="call-main"><header class="call-window-head"><div><strong>${esc(callRuntime.targetName||'Organizer call')}</strong><small>Call · camera optional · ${groupMode?'Group room · adaptive quality':'Direct peer-to-peer'}</small></div><div class="call-header-right"><span id="callStatusLine" class="call-status-inline" aria-live="polite">${esc(callRuntime.status||'Connecting…')}</span>${groupMode?'<button class="btn small" type="button" data-call-copy-invite>Copy invite link</button>':''}<span class="pill live">● ${groupMode?'GROUP CALL':'IN CALL'}</span></div></header>
+          <main class="call-main"><header class="call-window-head"><div><strong>${esc(callRuntime.targetName||'Organizer call')}</strong><small>Call · camera optional · ${groupMode?'Group room · adaptive quality':'Direct peer-to-peer'}</small></div><div class="call-header-right"><span id="callStatusLine" class="call-status-inline" aria-live="polite">${esc(callRuntime.status||'Connecting…')}</span>${groupMode?'<button class="btn small" type="button" data-call-copy-invite>Copy invite link</button>':''}${groupMode&&callRuntime.canModerate?'<span class="pill call-moderator-pill" title="You can mute and kick participants">MODERATOR</span>':''}<span class="pill live">● ${groupMode?'GROUP CALL':'IN CALL'}</span></div></header>
             <div class="call-main-scroll"><div class="call-video-stage ${groupMode?'call-group-stage':''}">${stageMarkup}</div><div class="call-audio-unlock-banner" id="callAudioUnlockBanner" role="status" aria-live="polite" hidden><span>Browser audio playback is blocked. Enable audio to hear streams.</span><button class="btn small" type="button" data-call-audio-unlock>Enable stream audio</button></div></div>
             <footer class="call-controls">
               <div class="call-utility-popup" id="callUtilityPopup" role="dialog" aria-label="More call options" ${callRuntime.utilityOpen?'':'hidden'}>
@@ -1841,19 +1855,26 @@ input[type=range]{accent-color:var(--call-accent)!important}
           </main></section></div>`;
         const audioUnlockButton=layer.querySelector('[data-call-audio-unlock]');
         if(audioUnlockButton){
-          // Prime browser audio while the user's pointer is still down, then
-          // retry all active remote audio elements on the trusted click itself.
+          const unlockFromUserGesture=()=>{
+            // Invoke both the WebAudio resume and HTMLMediaElement.play() while
+            // the trusted pointer/keyboard gesture is still active.
+            primeCallAudioOutputFromGesture();
+            retryCallRemoteAudioPlayback();
+            callSetStatus('Trying to enable stream audio…');
+          };
           audioUnlockButton.addEventListener('pointerdown',event=>{
             event.stopPropagation();
-            primeCallAudioOutputFromGesture();
-          },{passive:true});
+            unlockFromUserGesture();
+          },{capture:true});
           audioUnlockButton.addEventListener('click',event=>{
-            event.preventDefault();
-            event.stopPropagation();
-            retryCallRemoteAudioPlayback();
-          });
+            event.preventDefault();event.stopPropagation();
+            unlockFromUserGesture();
+          },{capture:true});
+          audioUnlockButton.addEventListener('keydown',event=>{
+            if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();unlockFromUserGesture();}
+          },{capture:true});
         }
-        layer.querySelectorAll('img.call-avatar-image').forEach(image=>image.addEventListener('error',()=>{const node=image.closest('[data-call-avatar]');if(node){const personId=node.dataset.callAvatar;const person=(callRuntime.groupParticipants||[]).find(item=>item.id===personId)||callRuntime.remoteProfile||{};node.textContent=esc(initials(person.name||'User'));}},{once:true}));
+        layer.querySelectorAll('img.call-avatar-image').forEach(image=>image.addEventListener('error',()=>{const node=image.closest('[data-call-avatar]');if(node){const personId=node.dataset.callAvatar;const person=(callRuntime.groupParticipants||[]).find(item=>item.id===personId)||callRuntime.remoteProfile||{};node.textContent=initials(person.name||'User');}},{once:true}));
         bindCallMediaElements();
         updateCallScreenWakeLockUI();
         requestCallScreenWakeLock().catch(error=>console.warn('Call screen wake lock request failed.',error));
@@ -2700,13 +2721,24 @@ input[type=range]{accent-color:var(--call-accent)!important}
             const result=await callApi('groupAvatars',{roomId:avatarRoomId,participantIds:batch.map(person=>person.id)});
             if(callRuntime.roomId!==avatarRoomId)return;
             const profiles=Array.isArray(result?.profiles)?result.profiles:[];
+            const returnedIds=new Set();
             profiles.forEach(profile=>{
-              const current=(callRuntime.groupParticipants||[]).find(item=>item.id===profile.id);
+              if(!profile||!profile.id)return;
+              const profileId=String(profile.id);returnedIds.add(profileId);
+              const current=(callRuntime.groupParticipants||[]).find(item=>String(item.id)===profileId);
               const cached={avatarData:callSafeAvatarData(profile.avatarData),avatarShape:profile.avatarShape==='square'?'square':'circle'};
-              callRuntime.groupAvatarProfiles=callRuntime.groupAvatarProfiles||{};callRuntime.groupAvatarProfiles[profile.id]=cached;
-              if(current){Object.assign(current,cached);current.name=profile.name||current.name;updateCallAvatar(profile.id,current);}
+              callRuntime.groupAvatarProfiles=callRuntime.groupAvatarProfiles||{};callRuntime.groupAvatarProfiles[profileId]=cached;
+              if(current){Object.assign(current,cached);current.name=profile.name||current.name;updateCallAvatar(profileId,current);}
             });
-            batch.forEach(person=>{callRuntime.groupAvatarLoads[person.id]='loaded';});
+            batch.forEach(person=>{
+              // An empty response is not a successful avatar lookup. Retry it
+              // later instead of permanently caching a missing profile picture.
+              if(returnedIds.has(String(person.id))){
+                const loaded=callRuntime.groupAvatarProfiles[String(person.id)];
+                callRuntime.groupAvatarLoads[person.id]=loaded&&loaded.avatarData?'loaded':'failed';
+                if(callRuntime.groupAvatarLoads[person.id]==='failed')callRuntime.groupAvatarRetryAt[person.id]=Date.now();
+              }else{callRuntime.groupAvatarLoads[person.id]='failed';callRuntime.groupAvatarRetryAt[person.id]=Date.now();}
+            });
           }catch(error){
             if(callRuntime.roomId===avatarRoomId)batch.forEach(person=>{callRuntime.groupAvatarLoads[person.id]='failed';callRuntime.groupAvatarRetryAt[person.id]=Date.now();});
             console.warn('Could not load a batch of participant profile pictures.',error);
@@ -3031,7 +3063,7 @@ input[type=range]{accent-color:var(--call-accent)!important}
         closeCallPeerOptionMenus();
         await pollOrganizerGroupRoom();
       }catch(error){
-        buttons.forEach(button=>{button.disabled=false;button.textContent='Remove from call';});
+        buttons.forEach(button=>{button.disabled=false;button.textContent='Kick from call';});
         callSetStatus('Could not remove participant: '+(error.message||'unknown error'));
       }
     }
