@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-organizer-call-build="2027.01.01-v7.11-mesh-fallback">
+<html lang="en" data-organizer-call-build="2027.01.02-v7.12-sfu-token-fallback">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -2043,21 +2043,34 @@ input[type=range]{accent-color:var(--call-accent)!important}
         // Ask Apps Script for the media mode before loading the LiveKit SDK.
         // When no SFU is configured, keep the room alive and let the existing
         // peer-to-peer mesh signaling run from the normal group poll cycle.
-        const credentials=await callApiWithRetry('sfuToken',{roomId},2);
+        let credentials=null,tokenRequestError=null;
+        try{
+          credentials=await callApiWithRetry('sfuToken',{roomId},2);
+        }catch(error){
+          tokenRequestError=error;
+          const message=String(error?.message||error||'');
+          // These errors mean the call session or room membership itself is no
+          // longer valid. Do not hide them by silently switching transports.
+          if(/session (?:has )?expired|sign in again|call session is not ready|join the organizer group call before|group call (?:has )?no longer exists|room (?:was )?not found/i.test(message))throw error;
+          console.warn('Organizer could not provide an SFU token; using direct peer-to-peer group calling.',message);
+        }
         if(callRuntime!==runtimeAtStart||runtimeAtStart.roomId!==roomId)throw new Error('The group call ended before its media connection was ready.');
-        if(credentials?.mode==='mesh'){
+        const hasMediaServerCredentials=!!(credentials&&typeof credentials.url==='string'&&/^wss:\/\//i.test(credentials.url)&&typeof credentials.token==='string'&&credentials.token.trim());
+        if(tokenRequestError||credentials?.mode==='mesh'||!hasMediaServerCredentials){
           runtimeAtStart.meshFallback=true;
           runtimeAtStart.sfuMode=false;
-          runtimeAtStart.connectionInfo='Direct peer-to-peer fallback · LiveKit not configured';
+          runtimeAtStart.liveKitRoom=null;
+          const fallbackReason=tokenRequestError?'token-service-unavailable':credentials?.mode==='mesh'?'livekit-not-configured':'invalid-token-response';
+          runtimeAtStart.meshFallbackReason=fallbackReason;
+          runtimeAtStart.connectionInfo='Direct peer-to-peer fallback · media server unavailable';
           runtimeAtStart.qualityInfo='Peer-to-peer group media · direct connections; larger rooms may have reduced performance';
           const connectionLine=document.getElementById('callConnectionLine');
           if(connectionLine)connectionLine.textContent=runtimeAtStart.connectionInfo;
-          callSetStatus('LiveKit is not configured. Using direct peer-to-peer group calling; larger groups may have reduced performance.');
+          callSetStatus('The group media server is unavailable. Using direct peer-to-peer group calling; larger groups may have reduced performance.');
           renderGroupCallDiagnostics();
           return null;
         }
         const LK=await ensureOrganizerLiveKitSdk();
-        if(!credentials?.url||!credentials?.token)throw new Error('Organizer did not return a valid media-server connection token.');
         const room=new LK.Room({adaptiveStream:true,dynacast:true,stopLocalTrackOnUnpublish:false});
         runtimeAtStart.liveKitRoom=room;runtimeAtStart.sfuMode=true;runtimeAtStart.liveKitClosing=false;
         const roomIsCurrent=()=>callRuntime===runtimeAtStart&&runtimeAtStart.liveKitRoom===room&&!runtimeAtStart.liveKitClosing;
@@ -3224,7 +3237,7 @@ input[type=range]{accent-color:var(--call-accent)!important}
       callRuntime.qualityInfo=`Group links · ${connected}/${total} connected${callRuntime.mode==='video'&&metrics.length?` · Avg send ${averageSend} kbps · Aggregate video upload ${(aggregateSend/1000000).toFixed(2)}/${(aggregateCap/1000000).toFixed(1)} Mbps`:''}${metrics.length?` · Highest packet loss ${worstLoss}%`:''}${maxRtt?` · Highest RTT ${Math.round(maxRtt*1000)} ms`:''}`;
       const qualityEl=document.getElementById('callQualityLine'),pathEl=document.getElementById('callConnectionLine'),detail=document.getElementById('callDiagnosticsLine');
       if(qualityEl)qualityEl.textContent=callRuntime.qualityInfo;
-      if(pathEl)pathEl.textContent=callRuntime.connectionInfo+(callRuntime.meshFallback?' · LiveKit not configured; using mesh fallback':' · media remains peer-to-peer');
+      if(pathEl)pathEl.textContent=callRuntime.connectionInfo+(callRuntime.meshFallback?' · SFU unavailable; using peer-to-peer fallback':' · media remains peer-to-peer');
       if(detail)detail.innerHTML=rows.length?rows.join(''):'Waiting for another participant to join.';
     }
     async function updateOrganizerCallDiagnostics(pc,peerId='one-to-one'){
