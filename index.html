@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-organizer-call-build="2027.01.01-v7.9-sfu-stats">
+<html lang="en" data-organizer-call-build="2027.01.01-v7.11-mesh-fallback">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -2040,11 +2040,23 @@ input[type=range]{accent-color:var(--call-accent)!important}
       if(runtimeAtStart.liveKitRoom?.state==='connected')return runtimeAtStart.liveKitRoom;
       if(runtimeAtStart.liveKitConnectPromise)return runtimeAtStart.liveKitConnectPromise;
       runtimeAtStart.liveKitConnectPromise=(async()=>{
-        const [credentials,LK]=await Promise.all([
-          callApiWithRetry('sfuToken',{roomId},2),
-          ensureOrganizerLiveKitSdk()
-        ]);
+        // Ask Apps Script for the media mode before loading the LiveKit SDK.
+        // When no SFU is configured, keep the room alive and let the existing
+        // peer-to-peer mesh signaling run from the normal group poll cycle.
+        const credentials=await callApiWithRetry('sfuToken',{roomId},2);
         if(callRuntime!==runtimeAtStart||runtimeAtStart.roomId!==roomId)throw new Error('The group call ended before its media connection was ready.');
+        if(credentials?.mode==='mesh'){
+          runtimeAtStart.meshFallback=true;
+          runtimeAtStart.sfuMode=false;
+          runtimeAtStart.connectionInfo='Direct peer-to-peer fallback · LiveKit not configured';
+          runtimeAtStart.qualityInfo='Peer-to-peer group media · direct connections; larger rooms may have reduced performance';
+          const connectionLine=document.getElementById('callConnectionLine');
+          if(connectionLine)connectionLine.textContent=runtimeAtStart.connectionInfo;
+          callSetStatus('LiveKit is not configured. Using direct peer-to-peer group calling; larger groups may have reduced performance.');
+          renderGroupCallDiagnostics();
+          return null;
+        }
+        const LK=await ensureOrganizerLiveKitSdk();
         if(!credentials?.url||!credentials?.token)throw new Error('Organizer did not return a valid media-server connection token.');
         const room=new LK.Room({adaptiveStream:true,dynacast:true,stopLocalTrackOnUnpublish:false});
         runtimeAtStart.liveKitRoom=room;runtimeAtStart.sfuMode=true;runtimeAtStart.liveKitClosing=false;
@@ -3212,7 +3224,7 @@ input[type=range]{accent-color:var(--call-accent)!important}
       callRuntime.qualityInfo=`Group links · ${connected}/${total} connected${callRuntime.mode==='video'&&metrics.length?` · Avg send ${averageSend} kbps · Aggregate video upload ${(aggregateSend/1000000).toFixed(2)}/${(aggregateCap/1000000).toFixed(1)} Mbps`:''}${metrics.length?` · Highest packet loss ${worstLoss}%`:''}${maxRtt?` · Highest RTT ${Math.round(maxRtt*1000)} ms`:''}`;
       const qualityEl=document.getElementById('callQualityLine'),pathEl=document.getElementById('callConnectionLine'),detail=document.getElementById('callDiagnosticsLine');
       if(qualityEl)qualityEl.textContent=callRuntime.qualityInfo;
-      if(pathEl)pathEl.textContent=callRuntime.connectionInfo+' · media remains peer-to-peer';
+      if(pathEl)pathEl.textContent=callRuntime.connectionInfo+(callRuntime.meshFallback?' · LiveKit not configured; using mesh fallback':' · media remains peer-to-peer');
       if(detail)detail.innerHTML=rows.length?rows.join(''):'Waiting for another participant to join.';
     }
     async function updateOrganizerCallDiagnostics(pc,peerId='one-to-one'){
@@ -3772,6 +3784,9 @@ input[type=range]{accent-color:var(--call-accent)!important}
         }else{
           const connected=Object.values(runtimeAtStart.groupPeers).filter(pc=>pc.connectionState==='connected').length,total=Object.keys(runtimeAtStart.groupPeers).length;
           if(runtimeAtStart.moderatedMuted)callSetStatus('Your microphone is muted by an Organizer moderator.');
+          else if(runtimeAtStart.meshFallback&&connected===total&&total)callSetStatus('Connected to everyone · direct peer-to-peer fallback.');
+          else if(runtimeAtStart.meshFallback&&total===0)callSetStatus('Room open · direct peer-to-peer fallback · waiting for participants.');
+          else if(runtimeAtStart.meshFallback)callSetStatus(`Direct peer-to-peer fallback · ${connected}/${total} connections ready; larger groups may have reduced performance.`);
           else if(total&&connected===total)callSetStatus('Connected to everyone in the group.');else if(total===0)callSetStatus('Room open · waiting for participants to join.');else callSetStatus(`Group call active · ${connected}/${total} peer connections ready`);
         }
       }finally{if(groupPollBusyRuntime===runtimeAtStart)groupPollBusyRuntime=null;}
@@ -3791,7 +3806,7 @@ input[type=range]{accent-color:var(--call-accent)!important}
         const created=await callApiWithRetry('groupCreate',{mode:callRuntime.mode},2);
         if(callRuntime!==runtimeAtStart)throw new Error('The call was closed before the room finished opening.');
         callRuntime.roomId=created.roomId;callRuntime.groupParticipants=created.participants||[];callRuntime.groupSize=Math.max(2,callRuntime.groupParticipants.length||1);callRuntime.soundboardCursor=Number(created.soundCursor)||0;
-        renderCallOverlay();updateCallPollingInterval(true);callSetStatus('Your room is open. Connecting to the group media server…');
+        renderCallOverlay();updateCallPollingInterval(true);callSetStatus('Your room is open. Preparing group-call media…');
         await connectOrganizerSfuRoom(created.roomId,runtimeAtStart);
         watchCallMicrophonePromise(microphonePromise,runtimeAtStart,created.roomId,callRuntime.mode);
         await pollOrganizerGroupRoom();
@@ -3836,7 +3851,7 @@ input[type=range]{accent-color:var(--call-accent)!important}
         if(groupCallVideoTier()!==previousVideoTier)applyOrganizerGroupVideoProfile().catch(error=>console.warn('Could not apply the final group video profile after joining.',error));
         callRuntime.soundboardCursor=Number(joined.soundCursor)||0;
         renderCallOverlay();preloadCallSoundboardAssets();updateCallPollingInterval(true);
-        callSetStatus('Joined the open call · connecting to media server…');
+        callSetStatus('Joined the open call · preparing group-call media…');
         await connectOrganizerSfuRoom(roomId,runtimeAtStart);
         watchCallMicrophonePromise(microphonePromise,runtimeAtStart,roomId,callRuntime.mode);
         await pollOrganizerGroupRoom();
